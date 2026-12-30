@@ -1,0 +1,320 @@
+import { createTestDatabase } from "next-vibe/tooling/testing/testing-suite/test-database";
+import type { PGlite } from "@electric-sql/pglite";
+import { afterAll, beforeAll, describe, expect, mock, test } from "bun:test";
+import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/pglite";
+import { defaultLocale } from "next-vibe/core/i18n/core/config";
+import { leadEngagements, leads } from "next-vibe/identity/lead/db";
+import {
+  EngagementTypes,
+  LeadSource,
+  LeadStatus,
+} from "next-vibe/identity/lead/enum";
+import { UserPermissionRole } from "next-vibe/identity/roles/enum";
+import { createEndpointLogger } from "next-vibe/logger/server";
+import { Platform } from "next-vibe/platforms/platforms";
+import { NextRequest } from "next-vibe/ui/lib/request";
+
+let pg: PGlite;
+
+// mock.module replaces the whole module for every importer, so each mock must
+// list every export the import graph uses (related-pool.ts needs
+// crawlerUserAgent), or the import fails with "Export named ... not found".
+mock.module("@/leads/geo/asn/lookup", () => ({
+  hostingAsnForIp: async (): Promise<null> => null,
+  hostingIdentityLookup: async (): Promise<() => null> => () => null,
+}));
+mock.module("@/leads/geo/lookup", () => ({
+  geoCountryForIp: async (): Promise<string | null> => "IN",
+}));
+mock.module("@/credits/anti-farming/crawler", () => ({
+  crawlerUserAgent: (): boolean => false,
+  recordCrawlerLeadSignal: async (): Promise<void> => undefined,
+}));
+
+const logger = createEndpointLogger(false, defaultLocale);
+
+const leadUuid = (n: number): string =>
+  `00000000-0000-4000-8200-${n.toString().padStart(12, "0")}`;
+
+function makeWebRequest(headers: Record<string, string>): NextRequest {
+  return new NextRequest("https://unbottled.ai/api/en-US/leads/tracking", {
+    method: "POST",
+    headers,
+  });
+}
+
+beforeAll(async () => {
+  pg = await createTestDatabase();
+  const mockDb = drizzle(pg);
+  mock.module("next-vibe/database", () => ({
+    db: mockDb,
+    rawPool: {
+      query: async (): Promise<void> => undefined,
+      totalCount: 0,
+      idleCount: 0,
+      waitingCount: 0,
+      ending: false,
+      ended: false,
+      end: async (): Promise<void> => undefined,
+    },
+    isPglite: true,
+    jsonbBool: (): boolean => true,
+    supportsAdvancedSql: (): boolean => true,
+    getLivePgliteClient: (): null => null,
+    pgliteClient: null,
+    serialisePgliteAccess: async <T>(fn: () => Promise<T>): Promise<T> => fn(),
+    describeAppPoolCheckouts: (): undefined => undefined,
+    getLongRunningDb: () => mockDb,
+    trackPendingDbWork: (): undefined => undefined,
+    closeDatabase: async (): Promise<void> => undefined,
+    reopenDatabase: (): undefined => undefined,
+  }));
+});
+
+afterAll(async () => {
+  await pg.close();
+});
+
+describe("LeadTrackingRepository Accept-Language extraction", () => {
+  test("extracts normalized primary + q-ordered top 3 for web requests only and ignores other headers", async () => {
+    const { LeadTrackingRepository } = await import("./repository");
+    const request = makeWebRequest({
+      "accept-language": "en;q=0.5, hi-in;q=0.9, en_US;q=0.8, fr-FR;q=0.7",
+      "user-agent": "Mozilla/5.0 Chrome/142.0 Safari/537.36",
+      "x-forwarded-for": "198.51.100.10",
+      "x-custom-language": "de-DE",
+      "accept-encoding": "gzip, br",
+      cookie: "locale=de-DE",
+    });
+
+    for (const webPlatform of [
+      undefined,
+      Platform.NEXT_API,
+      Platform.NEXT_PAGE,
+      Platform.FRAME,
+    ]) {
+      const info = LeadTrackingRepository.extractClientInfo(
+        request,
+        webPlatform,
+      );
+      expect(info.acceptLanguage).toBe("hi");
+      expect(info.acceptLanguages).toBe("hi-IN,en-US,fr-FR");
+      expect(Object.keys(info).toSorted()).toEqual([
+        "acceptLanguage",
+        "acceptLanguages",
+        "ipAddress",
+        "referer",
+        "timestamp",
+        "userAgent",
+      ]);
+    }
+
+    for (const nonWebPlatform of [
+      Platform.CLI,
+      Platform.CLI_PACKAGE,
+      Platform.MCP,
+      Platform.AI,
+      Platform.CRON,
+    ]) {
+      const info = LeadTrackingRepository.extractClientInfo(
+        request,
+        nonWebPlatform,
+      );
+      expect(info.acceptLanguage).toBeNull();
+      expect(info.acceptLanguages).toBeNull();
+    }
+
+    const noRequest = LeadTrackingRepository.extractClientInfo(undefined);
+    expect(noRequest.acceptLanguage).toBeNull();
+    expect(noRequest.acceptLanguages).toBeNull();
+  });
+
+  test("stores Accept-Language on anonymous web lead creation independent of URL locale and keeps it out of engagement metadata", async () => {
+    const { LeadTrackingRepository } = await import("./repository");
+    const { db } = await import("next-vibe/database");
+
+    const clientInfo = LeadTrackingRepository.extractClientInfo(
+      makeWebRequest({
+        "accept-language": "hi-IN,hi;q=0.9,en-US;q=0.8,en;q=0.7",
+        "user-agent": "Mozilla/5.0 Chrome/142.0 Safari/537.36",
+        "x-forwarded-for": "198.51.100.20",
+      }),
+      Platform.NEXT_API,
+    );
+
+    const result =
+      await LeadTrackingRepository.handleEngagementWithRelationship(
+        {
+          engagementType: EngagementTypes.WEBSITE_VISIT,
+        },
+        clientInfo,
+        "en-US",
+        { isPublic: true, leadId: "", roles: [] },
+        logger,
+      );
+
+    expect(result.success).toBe(true);
+    if (!result.success) {
+      return;
+    }
+
+    const [created] = await db
+      .select({
+        language: leads.language,
+        acceptLanguage: leads.acceptLanguage,
+        acceptLanguages: leads.acceptLanguages,
+      })
+      .from(leads)
+      .where(eq(leads.id, result.data.responseLeadId));
+
+    expect(created).toEqual({
+      language: "en",
+      acceptLanguage: "hi",
+      acceptLanguages: "hi-IN,hi,en-US",
+    });
+
+    const [engagement] = await db
+      .select({ metadata: leadEngagements.metadata })
+      .from(leadEngagements)
+      .where(eq(leadEngagements.id, result.data.id));
+    expect(engagement?.metadata).not.toHaveProperty("acceptLanguage");
+    expect(engagement?.metadata).not.toHaveProperty("acceptLanguages");
+  });
+
+  test("backfills null Accept-Language on first web visit, never overwrites existing values, and skips non-web / admin-other-lead requests", async () => {
+    const { LeadTrackingRepository } = await import("./repository");
+    const { db } = await import("next-vibe/database");
+
+    const nullLeadId = leadUuid(1);
+    const partialLeadId = leadUuid(2);
+    const cliLeadId = leadUuid(3);
+    const adminTargetLeadId = leadUuid(4);
+
+    await pg.exec(`
+      INSERT INTO leads (id, country, language, accept_language, accept_languages, status, source, business_name) VALUES
+        ('${nullLeadId}', 'US', 'en', NULL, NULL, '${LeadStatus.WEBSITE_USER}', '${LeadSource.WEBSITE}', 'Fixture'),
+        ('${partialLeadId}', 'US', 'en', 'hi', NULL, '${LeadStatus.WEBSITE_USER}', '${LeadSource.WEBSITE}', 'Fixture'),
+        ('${cliLeadId}', 'US', 'en', NULL, NULL, '${LeadStatus.WEBSITE_USER}', '${LeadSource.WEBSITE}', 'Fixture'),
+        ('${adminTargetLeadId}', 'US', 'en', NULL, NULL, '${LeadStatus.WEBSITE_USER}', '${LeadSource.WEBSITE}', 'Fixture');
+    `);
+
+    // 1. First web visit fills both columns when null
+    const firstWeb = LeadTrackingRepository.extractClientInfo(
+      makeWebRequest({
+        "accept-language": "hi-IN,hi;q=0.9,en-IN;q=0.8",
+        "user-agent": "Mozilla/5.0 Chrome/142.0",
+        "x-forwarded-for": "198.51.100.31",
+      }),
+      Platform.NEXT_API,
+    );
+    await LeadTrackingRepository.handleEngagementWithRelationship(
+      { leadId: nullLeadId, engagementType: EngagementTypes.WEBSITE_VISIT },
+      firstWeb,
+      "en-US",
+      { isPublic: true, leadId: nullLeadId, roles: [] },
+      logger,
+    );
+
+    // 2. Second web visit with a different language does NOT overwrite first touch
+    const secondWeb = LeadTrackingRepository.extractClientInfo(
+      makeWebRequest({
+        "accept-language": "de-DE,de;q=0.9",
+        "user-agent": "Mozilla/5.0 Chrome/142.0",
+        "x-forwarded-for": "198.51.100.31",
+      }),
+      Platform.NEXT_API,
+    );
+    await LeadTrackingRepository.handleEngagementWithRelationship(
+      { leadId: nullLeadId, engagementType: EngagementTypes.WEBSITE_VISIT },
+      secondWeb,
+      "de-DE",
+      { isPublic: true, leadId: nullLeadId, roles: [] },
+      logger,
+    );
+
+    const [afterNullLead] = await db
+      .select({
+        acceptLanguage: leads.acceptLanguage,
+        acceptLanguages: leads.acceptLanguages,
+      })
+      .from(leads)
+      .where(eq(leads.id, nullLeadId));
+    expect(afterNullLead).toEqual({
+      acceptLanguage: "hi",
+      acceptLanguages: "hi-IN,hi,en-IN",
+    });
+
+    // 3. Lead with existing accept_language keeps it while backfilling accept_languages
+    await LeadTrackingRepository.handleEngagementWithRelationship(
+      { leadId: partialLeadId, engagementType: EngagementTypes.WEBSITE_VISIT },
+      secondWeb,
+      "en-US",
+      { isPublic: true, leadId: partialLeadId, roles: [] },
+      logger,
+    );
+    const [afterPartialLead] = await db
+      .select({
+        acceptLanguage: leads.acceptLanguage,
+        acceptLanguages: leads.acceptLanguages,
+      })
+      .from(leads)
+      .where(eq(leads.id, partialLeadId));
+    expect(afterPartialLead).toEqual({
+      acceptLanguage: "hi",
+      acceptLanguages: "de-DE,de",
+    });
+
+    // 4. Non-web (CLI) request never fills Accept-Language
+    const cliInfo = LeadTrackingRepository.extractClientInfo(
+      makeWebRequest({ "accept-language": "fr-FR,fr;q=0.9" }),
+      Platform.CLI,
+    );
+    await LeadTrackingRepository.handleEngagementWithRelationship(
+      { leadId: cliLeadId, engagementType: EngagementTypes.WEBSITE_VISIT },
+      cliInfo,
+      "en-US",
+      { isPublic: true, leadId: cliLeadId, roles: [] },
+      logger,
+    );
+    const [afterCliLead] = await db
+      .select({
+        acceptLanguage: leads.acceptLanguage,
+        acceptLanguages: leads.acceptLanguages,
+      })
+      .from(leads)
+      .where(eq(leads.id, cliLeadId));
+    expect(afterCliLead).toEqual({
+      acceptLanguage: null,
+      acceptLanguages: null,
+    });
+
+    // 5. Admin posting for another lead must not stamp the admin's Accept-Language
+    await LeadTrackingRepository.handleEngagementWithRelationship(
+      {
+        leadId: adminTargetLeadId,
+        engagementType: EngagementTypes.WEBSITE_VISIT,
+      },
+      firstWeb,
+      "en-US",
+      {
+        isPublic: false,
+        id: leadUuid(999),
+        leadId: leadUuid(998),
+        roles: [UserPermissionRole.ADMIN],
+      },
+      logger,
+    );
+    const [afterAdminTarget] = await db
+      .select({
+        acceptLanguage: leads.acceptLanguage,
+        acceptLanguages: leads.acceptLanguages,
+      })
+      .from(leads)
+      .where(eq(leads.id, adminTargetLeadId));
+    expect(afterAdminTarget).toEqual({
+      acceptLanguage: null,
+      acceptLanguages: null,
+    });
+  });
+});

@@ -1,0 +1,115 @@
+export const translations = {
+  title: "Storage use and cost",
+  titleShort: "Storage",
+  description: "Check your company’s stored files and estimate storage costs.",
+  submit: "Refresh report",
+  success: "Storage calculated",
+  noPrice: "Cost unavailable without a price",
+  noFiles: "No files stored yet.",
+  duplicateNote:
+    "Extra copies in active attachments: {{count}} ({{size}}). Removed attachments keep using space until purged.",
+  unknown: "Unknown",
+  loading: "Loading storage report…",
+  estimates: "Cost and capacity estimates",
+  scope:
+    "All three categories count toward the total. The report uses stored file sizes and excludes backups and database overhead.",
+  growthScope:
+    "The latest month is partial. Figures use files still in storage at the snapshot, so files purged earlier are absent.",
+  usage: "{{size}} · Files: {{count}}",
+  growthRow: "Added: {{added}} ({{count}} files) · Retained: {{total}}",
+  fileRow: "{{store}} · {{date}} · {{size}}",
+  utc: "{{time}} UTC",
+  tags: {
+    storage: "Storage",
+    costs: "Costs",
+  },
+  enums: {
+    store: {
+      originals: "Original accounting documents",
+      attachments: "Attachments",
+      deletedAttachments: "Removed attachments (kept for the audit trail)",
+    },
+    quota: {
+      noQuota: "No limit set",
+      ok: "Within the limit",
+      near: "Close to the limit",
+      over: "Over the limit",
+    },
+  },
+  fields: {
+    snapshotAt: "Measured at",
+    currencyPlaceholder: "Company currency",
+    moreOptions: "Price and storage limit",
+    companyId: "Company",
+    pricePerGbMonth: "Price per GiB and month",
+    pricePerGbMonthHelp:
+      "Enter the rate to estimate monthly cost for the files in this report.",
+    priceCurrency: "Price currency",
+    priceCurrencyHelp: "Empty: the company currency.",
+    quotaMb: "Storage limit (MiB)",
+    quotaMbHelp:
+      "Optional. Warns from 80 % and shows when the limit is reached.",
+    reportCompanyName: "Company",
+    totalBytes: "Stored in total",
+    totalFiles: "Files",
+    stores: "Storage snapshot",
+    store: "Kind",
+    files: "Files",
+    size: "Size",
+    duplicateBytes: "Duplicate copies",
+    duplicateFiles: "Duplicate files",
+    growth: "Monthly additions to retained files",
+    month: "Month",
+    addedFiles: "New files",
+    addedBytes: "Added",
+    cumulativeBytes: "Retained through month",
+    averageMonthlyGrowthBytes: "Average growth per month (last 6 months)",
+    projectedBytes12Months: "Expected in 12 months",
+    monthlyCost: "Cost per month now",
+    projectedMonthlyCost12Months: "Cost per month in 12 months",
+    usedPercent: "Limit used",
+    quotaStatus: "Limit",
+    monthsUntilFull: "Months until the limit is reached",
+    largestFiles: "Largest files",
+    filename: "File",
+    storedAt: "Stored on",
+  },
+  errors: {
+    validation: {
+      title: "Check the input",
+      description: "Some values are missing or invalid.",
+    },
+    network: {
+      title: "Connection problem",
+      description: "The request did not reach the server. Try again.",
+    },
+    unauthorized: {
+      title: "Sign in required",
+      description: "Sign in to see storage use.",
+    },
+    forbidden: {
+      title: "No access",
+      description: "Your role in this company does not allow this.",
+    },
+    notFound: {
+      title: "Not found",
+      description: "The company does not exist here.",
+    },
+    server: {
+      title: "Server error",
+      description: "The calculation failed. Try again later.",
+    },
+    unknown: {
+      title: "Unexpected error",
+      description: "Something went wrong. Try again.",
+    },
+    unsavedChanges: {
+      title: "Unsaved changes",
+      description: "Save or discard your changes first.",
+    },
+    conflict: {
+      title: "Conflict",
+      description: "The data changed while reading. Try again.",
+    },
+  },
+};

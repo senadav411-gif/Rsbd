@@ -1,0 +1,7 @@
+# Use after installing the listener options patch in this directory.
+servers :80 {
+	protocols h1
+	auto_https off
+}
+import /data/ha-routing/loopback-http1.caddy
+import /data/ha-routing/log-redaction.caddy

@@ -1,0 +1,199 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  category: "Empresas",
+  tags: {
+    companies: "Empresas",
+    create: "Crear",
+    list: "Lista",
+    get: "Consultar",
+    update: "Actualización",
+    members: "Miembros",
+    invite: "Invitar",
+    management: "Gestión",
+  },
+  endpointCategories: {
+    companies: "Empresas",
+    companyManagement: "Administración de empresas",
+    companyMembers: "Miembros de la empresa",
+  },
+  enums: {
+    companyType: {
+      b2b: "Venta a empresas",
+      b2c: "Venta a particulares",
+      individual: "Persona física",
+    },
+    companyMemberRole: {
+      owner: "Propietario",
+      admin: "Administrador",
+      member: "Miembro",
+      accountant: "Contable",
+      viewer: "Solo lectura",
+    },
+  },
+
+  // Shared auth/repository error messages
+  auth: {
+    errors: {
+      forbidden: {
+        title: "Acceso denegado",
+        description: "No tienes permiso para realizar esta acción",
+      },
+      notFound: {
+        title: "Empresa no encontrada",
+        description: "Esta empresa no existe.",
+      },
+      server: {
+        title: "Error del servidor",
+        description: "Algo ha fallado. Inténtalo de nuevo.",
+      },
+      patchNotFound: {
+        title: "Empresa no encontrada",
+        description: "No se encuentra la empresa que quieres editar.",
+      },
+      patchServer: {
+        title: "Error del servidor",
+        description: "No se han podido guardar los cambios en la empresa.",
+      },
+    },
+  },
+
+  // update-role endpoint translations
+  updateRole: {
+    patch: {
+      title: "Cambiar el rol del miembro",
+      titleShort: "Cambiar rol",
+      description:
+        "Cambia el rol de un miembro. Solo puede hacerlo el propietario de la empresa.",
+      companyId: { label: "ID de empresa", description: "Empresa" },
+      memberId: {
+        label: "ID de miembro",
+        description: "Miembro cuyo rol quieres cambiar.",
+      },
+      role: {
+        label: "Nuevo rol",
+        description: "Rol que quieres asignar a este miembro.",
+        placeholder: "Elige un rol",
+      },
+      errors: {
+        validation: {
+          title: "Error de validación",
+          description: "Revisa los datos del formulario.",
+        },
+        unauthorized: {
+          title: "Inicia sesión",
+          description: "Inicia sesión para cambiar los roles de los miembros",
+        },
+        forbidden: {
+          title: "Solo para el propietario",
+          description:
+            "Solo el propietario de la empresa puede cambiar el rol de un miembro.",
+        },
+        conflict: { title: "Conflicto", description: "Conflicto de datos" },
+        server: {
+          title: "Error del servidor",
+          description: "Algo ha fallado. Inténtalo de nuevo.",
+        },
+        unknown: {
+          title: "Error desconocido",
+          description: "Ocurrió un error inesperado",
+        },
+        network: {
+          title: "Error de red",
+          description: "Comprueba tu conexión e inténtalo de nuevo",
+        },
+        notFound: {
+          title: "Miembro no encontrado",
+          description: "Este miembro no existe en la empresa",
+        },
+        unsavedChanges: {
+          title: "Cambios sin guardar",
+          description: "Tienes cambios sin guardar",
+        },
+      },
+      success: {
+        title: "Rol actualizado",
+        description: "Se ha cambiado el rol del miembro.",
+      },
+      response: {
+        memberId: "ID de miembro",
+        role: "Nuevo rol",
+      },
+      widget: {
+        back: "Volver a miembros",
+        successLabel: "Rol actualizado",
+        title: "Cambiar rol",
+      },
+    },
+  },
+
+  // remove endpoint translations
+  removeMember: {
+    post: {
+      title: "Quitar miembro",
+      titleShort: "Quitar miembro",
+      description:
+        "Quita el acceso de un miembro de la empresa. La empresa debe conservar al menos un propietario.",
+      companyId: { label: "ID de empresa", description: "Empresa" },
+      memberId: {
+        label: "ID de miembro",
+        description: "Persona a la que quieres quitar el acceso.",
+      },
+      errors: {
+        validation: {
+          title: "Error de validación",
+          description: "Revisa los datos del formulario.",
+        },
+        unauthorized: {
+          title: "Inicia sesión",
+          description: "Inicia sesión para quitar miembros",
+        },
+        forbidden: {
+          title: "Acceso denegado",
+          description:
+            "Solo un propietario o administrador puede quitar a un miembro. La empresa debe conservar al menos un propietario.",
+        },
+        conflict: {
+          title: "Último propietario",
+          description: "La empresa debe conservar al menos un propietario.",
+        },
+        server: {
+          title: "Error del servidor",
+          description: "Algo ha fallado. Inténtalo de nuevo.",
+        },
+        unknown: {
+          title: "Error desconocido",
+          description: "Ocurrió un error inesperado",
+        },
+        network: {
+          title: "Error de red",
+          description: "Comprueba tu conexión e inténtalo de nuevo",
+        },
+        notFound: {
+          title: "Miembro no encontrado",
+          description: "Este miembro no existe en la empresa",
+        },
+        unsavedChanges: {
+          title: "Cambios sin guardar",
+          description: "Tienes cambios sin guardar",
+        },
+      },
+      success: {
+        title: "Miembro eliminado",
+        description: "El miembro ya no tiene acceso a la empresa.",
+      },
+      response: {
+        removedMemberId: "ID del miembro eliminado",
+      },
+      widget: {
+        back: "Volver a miembros",
+        successLabel: "Miembro eliminado",
+        confirmTitle: "¿Retirar a este miembro?",
+        confirmDescription:
+          "Esta persona perderá el acceso a la empresa de inmediato. No podrás deshacerlo.",
+        confirmButton: "Sí, quitar acceso",
+        cancelButton: "Cancelar",
+      },
+    },
+  },
+};

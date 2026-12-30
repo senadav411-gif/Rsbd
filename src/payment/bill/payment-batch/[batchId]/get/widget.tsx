@@ -1,0 +1,362 @@
+"use client";
+
+import { Button } from "next-vibe/ui/components/button";
+import { Div } from "next-vibe/ui/components/div";
+import { ChevronLeft } from "next-vibe/ui/components/icons/ChevronLeft";
+import { RecordTable } from "next-vibe/ui/components/record-table";
+import { ResultBanner } from "next-vibe/ui/components/result-banner";
+import { Span } from "next-vibe/ui/components/span";
+import { StatusPill } from "next-vibe/ui/components/status-pill";
+import { P } from "next-vibe/ui/components/typography";
+import { WidgetHeader } from "next-vibe/ui/components/widget-header";
+import { WidgetShell } from "next-vibe/ui/components/widget-shell";
+import {
+  formatDocDate,
+  formatMoney,
+} from "next-vibe/unified-ui/_shared/format-money";
+import {
+  useWidgetIsInteractive,
+  useWidgetLocale,
+  useWidgetNavigation,
+  useWidgetResponseOnly,
+  useWidgetTranslation,
+  useWidgetValue,
+} from "next-vibe/unified-ui/_shared/use-widget-context";
+import { RecordCompactRow } from "next-vibe/unified-ui/templates/record/compact-row";
+import { RecordStageActions } from "next-vibe/unified-ui/templates/record/declared-status";
+import {
+  RecordFieldGroup,
+  RecordFieldGroups,
+  RecordFormView,
+  RecordSheet,
+  RecordSheetTitle,
+} from "next-vibe/unified-ui/templates/record/form-view";
+import { useRecordPage } from "next-vibe/unified-ui/templates/record/page-context";
+import { EntityPickerFieldWidget } from "next-vibe/unified-ui/widgets/form-fields/entity-picker-field/widget";
+import { FormAlertWidget } from "next-vibe/unified-ui/widgets/interactive/form-alert/widget";
+import { SubmitButtonWidget } from "next-vibe/unified-ui/widgets/interactive/submit-button/widget";
+import type { JSX } from "react";
+
+import {
+  paymentBatchStatusLabelKey,
+  type PaymentBatchStatusValue,
+  paymentBatchStatusVariant,
+} from "../../enum";
+import type definition from "./definition";
+
+/** An IBAN in groups of four, as on a bank card. */
+function groupedIban(iban: string): string {
+  return iban.replaceAll(/\s/g, "").replaceAll(/(.{4})(?=.)/g, "$1 ");
+}
+
+/** One payment run: how much, from which account, who approved it, which bills. */
+export function PaymentBatchGetWidget({
+  field,
+}: {
+  field: (typeof definition.GET)["fields"];
+}): JSX.Element {
+  const data = useWidgetValue<typeof definition.GET>();
+  const { push, pop, canGoBack } = useWidgetNavigation();
+  const t = useWidgetTranslation<typeof definition.GET>();
+  const locale = useWidgetLocale();
+  const responseOnly = useWidgetResponseOnly();
+  const interactive = useWidgetIsInteractive() && !responseOnly;
+  const recordPage = useRecordPage();
+
+  const backButton = canGoBack ? (
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      onClick={() => pop()}
+      className="self-start gap-1.5 -ml-1"
+    >
+      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+      {t("get.widget.back")}
+    </Button>
+  ) : undefined;
+
+  if (!data?.id) {
+    return (
+      <WidgetShell layout="page">
+        {backButton}
+        <WidgetHeader
+          size="page"
+          title={t("get.title")}
+          subtitle={t("get.description")}
+        />
+        <EntityPickerFieldWidget
+          fieldName="batchId"
+          field={field.children.batchId}
+        />
+        <FormAlertWidget field={{}} />
+        <SubmitButtonWidget<typeof definition.GET>
+          field={{ text: "get.widget.submit" as const }}
+        />
+      </WidgetShell>
+    );
+  }
+
+  const openDecision = (action: "approve" | "cancel"): void => {
+    void import("../approve/definition").then((def) =>
+      push(def.default.POST, {
+        urlPathParams: { batchId: data.id },
+        data: { action, expectedRevision: data.revision },
+      }),
+    );
+  };
+  const openBill = (billId: string): void => {
+    void import("@/payment/bill/[billId]/get/definition").then((def) =>
+      push(def.default.GET, { urlPathParams: { billId } }),
+    );
+  };
+
+  const openExport = (): void => {
+    void (async (): Promise<void> => {
+      const def = await import("../export/definition");
+      push(def.default.POST, {
+        urlPathParams: { batchId: data.id },
+        data: {
+          format: data.currency === "EUR" ? "sepa_pain001" : "csv",
+        },
+      });
+    })();
+  };
+
+  /** "10 Dec 2026 · name", the part that is known. */
+  const by = (
+    at: Date | string | null,
+    email: string | null,
+    userId: string | null,
+  ): string =>
+    [at ? formatDocDate(at, locale) : null, email ?? userId]
+      .filter(Boolean)
+      .join(" · ");
+  const buttons = interactive ? (
+    <>
+      {data.canApprove ? (
+        <Button
+          type="button"
+          size="sm"
+          onClick={(): void => openDecision("approve")}
+        >
+          {t("get.widget.reviewAndApprove")}
+        </Button>
+      ) : null}
+      {data.canExport ? (
+        <Button type="button" size="sm" onClick={openExport}>
+          {t("get.widget.exportFile")}
+        </Button>
+      ) : null}
+      {data.canApprove || data.isMakerSelfApprovalBlocked ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={(): void => openDecision("cancel")}
+        >
+          {t("approve.widget.submitCancel")}
+        </Button>
+      ) : null}
+    </>
+  ) : null;
+
+  const sheet = (
+    <RecordSheet>
+      <RecordStageActions
+        actions={
+          {
+            APPROVED:
+              interactive && data.canApprove
+                ? (): void => openDecision("approve")
+                : undefined,
+            EXPORTED: interactive && data.canExport ? openExport : undefined,
+          } satisfies Partial<Record<PaymentBatchStatusValue, () => void>>
+        }
+      />
+      <RecordSheetTitle
+        title={formatMoney(data.controlSum, data.currency, locale)}
+        subtitle={`${t("get.widget.metricExecutionDate")}: ${formatDocDate(data.requestedExecutionDate, locale)}`}
+        badges={
+          recordPage ? undefined : (
+            <StatusPill
+              status={data.status}
+              label={t(paymentBatchStatusLabelKey(data.status))}
+              variant={paymentBatchStatusVariant(data.status)}
+            />
+          )
+        }
+      />
+      <FormAlertWidget field={{}} />
+      {data.isMakerSelfApprovalBlocked ? (
+        <ResultBanner
+          variant="info"
+          title={t("get.widget.selfApprovalNoticeTitle")}
+          message={t("get.widget.selfApprovalNoticeBody")}
+        />
+      ) : null}
+      {data.canExport ? (
+        <ResultBanner variant="info" title={t("disclaimer")} />
+      ) : null}
+      <RecordFieldGroups>
+        <RecordFieldGroup
+          title={t("get.widget.detailsSection")}
+          fields={[
+            {
+              id: "debtorIban",
+              label: t("get.widget.debtorIban"),
+              value: groupedIban(data.debtorIban),
+            },
+            {
+              id: "debtorName",
+              label: t("get.widget.debtorName"),
+              value: data.debtorName,
+            },
+            ...(data.debtorBic
+              ? [
+                  {
+                    id: "debtorBic",
+                    label: t("get.widget.debtorBic"),
+                    value: data.debtorBic,
+                  },
+                ]
+              : []),
+            {
+              id: "revision",
+              label: t("get.widget.metricRevision"),
+              value: data.revision,
+            },
+          ]}
+        />
+        <RecordFieldGroup
+          title={t("get.response.status")}
+          fields={[
+            {
+              id: "preparedBy",
+              label: t("get.widget.preparedBy"),
+              value: by(
+                data.createdAt,
+                data.preparedByEmail,
+                data.preparedByUserId,
+              ),
+            },
+            {
+              id: "approvedBy",
+              label: t("get.widget.approvedBy"),
+              value: by(
+                data.approvedAt,
+                data.approvedByEmail,
+                data.approvedByUserId,
+              ),
+            },
+            ...(data.approvalNote
+              ? [
+                  {
+                    id: "approvalNote",
+                    label: t("get.widget.approvalNote"),
+                    value: data.approvalNote,
+                  },
+                ]
+              : []),
+            {
+              id: "exportedBy",
+              label: t("get.widget.exportedBy"),
+              value: by(
+                data.exportedAt,
+                data.exportedByEmail,
+                data.exportedByUserId,
+              ),
+            },
+            ...(data.exportSha256
+              ? [
+                  {
+                    id: "exportSha256",
+                    label: t("get.widget.exportSha256"),
+                    value: data.exportSha256,
+                  },
+                ]
+              : []),
+          ]}
+        />
+      </RecordFieldGroups>
+      <Div className="flex min-w-0 flex-col gap-2">
+        <P className="text-base font-semibold">
+          {t("get.widget.itemsSection")}
+        </P>
+        <RecordTable
+          label={t("get.widget.itemsSection")}
+          compact={data.items.map((item) => (
+            <RecordCompactRow
+              key={item.id}
+              title={item.supplierName}
+              amount={formatMoney(item.amount, item.currency, locale)}
+              onOpen={
+                interactive ? (): void => openBill(item.billId) : undefined
+              }
+              details={
+                <>
+                  <Span>{item.billNumber}</Span>
+                  <Span>{groupedIban(item.creditorIban)}</Span>
+                  {item.creditorBic ? <Span>{item.creditorBic}</Span> : null}
+                  <Span>{`${item.remittanceInfo} · ${item.endToEndId}`}</Span>
+                </>
+              }
+            />
+          ))}
+          columns={[
+            { id: "supplier", label: t("get.widget.supplier") },
+            { id: "bill", label: t("get.widget.billNumber") },
+            { id: "account", label: t("get.widget.creditorIban") },
+            { id: "reference", label: t("get.widget.remittanceInfo") },
+            { id: "amount", label: t("get.widget.amount"), numeric: true },
+          ]}
+          rows={data.items.map((item) => ({
+            id: item.id,
+            onOpen: interactive ? (): void => openBill(item.billId) : undefined,
+            cells: {
+              supplier: item.supplierName,
+              bill: item.billNumber,
+              account: [groupedIban(item.creditorIban), item.creditorBic]
+                .filter(Boolean)
+                .join(" · "),
+              reference: `${item.remittanceInfo} · ${item.endToEndId}`,
+              amount: formatMoney(item.amount, item.currency, locale),
+            },
+          }))}
+          footer={{
+            supplier: t("get.widget.metricTotal"),
+            amount: formatMoney(data.controlSum, data.currency, locale),
+          }}
+        />
+      </Div>
+    </RecordSheet>
+  );
+
+  if (recordPage) {
+    return (
+      <RecordFormView
+        locale={locale}
+        title={data.batchNumber}
+        buttons={buttons}
+      >
+        {sheet}
+      </RecordFormView>
+    );
+  }
+  return (
+    <WidgetShell layout="page" className="mx-auto w-full max-w-5xl gap-3">
+      <WidgetHeader
+        size="page"
+        title={data.batchNumber}
+        subtitle={data.companyName}
+        backButton={backButton}
+        actions={
+          buttons ? (
+            <Div className="flex flex-wrap gap-2">{buttons}</Div>
+          ) : undefined
+        }
+      />
+      {sheet}
+    </WidgetShell>
+  );
+}

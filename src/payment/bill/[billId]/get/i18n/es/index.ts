@@ -1,0 +1,177 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: { payment: "pago", bill: "factura", ap: "cuentas por pagar" },
+  get: {
+    title: "Detalles de la factura",
+    titleShort: "Detalles de la factura",
+    description: "Consulta una factura de proveedor con todas sus líneas.",
+    billId: {
+      label: "ID de factura",
+      description: "Factura que quieres consultar",
+    },
+    errors: {
+      validation: {
+        title: "Error de validación",
+        description: "ID de factura no válido",
+      },
+      unauthorized: {
+        title: "Inicia sesión",
+        description: "Inicia sesión para ver las facturas",
+      },
+      forbidden: {
+        title: "Acceso denegado",
+        description: "No eres miembro de esta empresa",
+      },
+      conflict: { title: "Conflicto", description: "Conflicto de datos" },
+      server: {
+        title: "Error del servidor",
+        description: "No se pudo cargar la factura",
+      },
+      unknown: {
+        title: "Error desconocido",
+        description: "Ocurrió un error inesperado",
+      },
+      network: { title: "Error de red", description: "Comprueba tu conexión" },
+      notFound: {
+        title: "Factura no encontrada",
+        description: "Esta factura no existe",
+      },
+      unsavedChanges: {
+        title: "Cambios sin guardar",
+        description: "Tienes cambios sin guardar",
+      },
+    },
+    success: {
+      title: "Factura cargada",
+      description: "Se han cargado los datos de la factura",
+    },
+    response: {
+      id: "ID",
+      companyId: "ID de empresa",
+      supplierName: "Proveedor",
+      supplierVatNumber: "NIF-IVA del proveedor",
+      billNumber: "Número de factura",
+      billDate: "Fecha de factura",
+      dueDate: "Vencimiento",
+      currency: "Moneda",
+      subtotal: "Subtotal",
+      taxAmount: "Impuestos",
+      total: "Total",
+      status: "Estado",
+      notes: "Notas",
+      journalEntryId: "Asiento contable",
+      paidAt: "Fecha de pago",
+      amountPaid: "Importe pagado",
+      openAmount: "Pendiente",
+      createdAt: "Creado",
+      updatedAt: "Actualizado",
+      lines: "Líneas",
+      lineId: "ID de línea",
+      lineDescription: "Descripción",
+      quantity: "Cant.",
+      unitPrice: "Precio unitario",
+      expectedVendorTierUnitPrice:
+        "Precio unitario vigente del tramo del proveedor",
+      taxRate: "Tipo impositivo",
+      lineTaxAmount: "Impuestos",
+      lineTotal: "Total",
+    },
+  },
+  enums: {
+    existingBooking: {
+      LINKED: "Justificante de un pago contabilizado",
+      ON_APPROVAL: "Pago ya contabilizado",
+      CHOOSE: "Elige el pago",
+    },
+    billStatus: {
+      DRAFT: "Borrador",
+      RECEIVED: "Recibida",
+      APPROVED: "Aprobada",
+      PAID: "Pagada",
+      DISPUTED: "En disputa",
+      VOIDED: "Anulada",
+    },
+  },
+  widget: {
+    supplierOpen: "Pendiente con este proveedor",
+    supplierStillOwed:
+      "Aún debes {{amount}} a este proveedor por otras facturas.",
+    supplierOwedTotal: "En total aún le debes {{amount}} a este proveedor.",
+    showSupplierOpen: "Ver facturas pendientes",
+    paymentOn: "Pago del {{date}}",
+    approveNext: "Una vez aprobada, se puede pagar.",
+    draftNext: "Compárala con el original y luego apruébala.",
+    stillOpen: "Quedan {{amount}} por pagar.",
+    overdueSince: "{{amount}} vencidos desde el {{date}}.",
+    stillOpenDue: "Quedan {{amount}} por pagar, con vencimiento el {{date}}.",
+    existingBooking: {
+      linked:
+        "Pagada el {{date}} ({{amount}}). Ese pago ya estaba contabilizado y la factura queda como su justificante. Nada se contabilizó dos veces.",
+      onApproval:
+        "Pagada el {{date}} ({{amount}}) y ya contabilizada desde el banco. Al aprobar se adjunta a ese asiento en lugar de contabilizarla otra vez.",
+      choose:
+        "Encajan varios pagos contabilizados, el más cercano el {{date}} ({{amount}}). Eliges el correcto al aprobar.",
+      journal: "Asiento: {{numbers}}",
+    },
+    vendorTierDifference:
+      "El precio unitario de la factura ({{bill}}) difiere del precio vigente del tramo del proveedor ({{tier}}).",
+    lineReviewRequired:
+      "La suma de las líneas no coincide con el total registrado. Revisa la factura original del proveedor antes de editarla o aprobarla.",
+    removeAction: "Eliminar",
+    removeLine: "Eliminar {{description}}",
+    grossTotal: "Importe total bruto",
+    taxPending:
+      "El impuesto del proveedor está pendiente. Confirma el importe documentado antes de recibir o contabilizar la factura.",
+    confirmSupplierTax: "Confirmar impuesto del proveedor",
+    bankDocumentMissing:
+      "Falta el justificante del proveedor. Vincúlalo aquí o confirma el importe bruto con el justificante bancario al aprobar.",
+    bankDocumentTaxReview:
+      "Justificante del proveedor vinculado después de contabilizar. Revisa por separado cualquier reclasificación fiscal o contable. El asiento original sigue vigente.",
+    linkBankDocument: "Vincular justificante del proveedor",
+    inputVat: "Deducción del IVA soportado",
+    taxIncludedCost: "IVA incluido en el coste",
+    reverseCharge: "IVA a pagar por inversión del sujeto pasivo",
+
+    back: "Atrás",
+    submit: "Consultar factura",
+    billNumber: "Factura",
+    supplier: "Proveedor",
+    overdue: "Vencida",
+    billDate: "Fecha de factura",
+    dueDate: "Vence",
+    paidAt: "Pagada",
+    journalEntry: "Asiento contable",
+    lineItems: "Líneas",
+    description: "Descripción",
+    qty: "Cant.",
+    unitPrice: "Precio unitario",
+    tax: "Impuestos",
+    total: "Total",
+    subtotal: "Subtotal",
+    approveBill: "Aprobar factura",
+    payBill: "Registrar pago",
+    addLine: "Añadir línea",
+    accountingEvidence: "Asientos contables",
+    approvalJournal: "Contabilización de la factura",
+    settlementJournal: "Contabilización del pago",
+    payments: "Pagos",
+    reversePayment: "Anular el pago",
+    paymentReversed: "Anulado",
+    applyAdvance: "Aplicar anticipo",
+    voidBill: "Anular factura",
+    approveConfirmTitle: "¿Aprobar esta factura?",
+    approveConfirmDescription:
+      "Al aprobar la factura, se actualizará su estado y se contabilizará un asiento. La operación es definitiva.",
+    approveConfirmProceed: "Sí, aprobar",
+    approveConfirmCancel: "Cancelar",
+    status: {
+      draft: "Borrador",
+      received: "Recibida",
+      approved: "Aprobada",
+      paid: "Pagada",
+      disputed: "En disputa",
+      voided: "Anulada",
+    },
+  },
+};

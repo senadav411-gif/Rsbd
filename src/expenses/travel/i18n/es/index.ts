@@ -1,0 +1,300 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    travel: "viajes de trabajo",
+    fleet: "coches de empresa",
+    tax: "impuestos",
+  },
+  enums: {
+    status: {
+      requested: "Pendiente de aprobación",
+      approved: "Aprobado",
+      rejected: "Rechazado",
+      settled: "Liquidado",
+    },
+    transport: {
+      companyVehicle: "Coche de empresa",
+      privateCar: "Coche propio",
+      publicTransport: "Tren, autobús o avión",
+      other: "Otro",
+    },
+    decision: {
+      approve: "Aprobar el viaje",
+      reject: "Rechazar el viaje",
+    },
+    tripPurpose: {
+      business: "Profesional",
+      private: "Particular",
+    },
+    fuel: {
+      petrol: "Gasolina",
+      diesel: "Diésel",
+      hybrid: "Híbrido",
+      plugInHybrid: "Híbrido enchufable",
+      electric: "Eléctrico",
+      gas: "Gas (GLP, GNC)",
+    },
+    issue: {
+      gap: "Faltan km entre dos trayectos",
+      overlap: "Dos trayectos declaran los mismos km",
+    },
+  },
+  fields: {
+    companyId: "Empresa",
+    employeeId: "Empleado que viaja",
+    employeeIdHelp: "Deja el campo vacío para registrar el viaje a tu nombre.",
+    status: "Estado",
+    purpose: "Motivo del viaje",
+    destination: "Destino",
+    destinationCountry: "País de destino",
+    destinationCountryHelp: "Código de dos letras, por ejemplo DE o SK.",
+    departAt: "Salida",
+    returnAt: "Regreso",
+    transport: "Medio de transporte",
+    vehicleAssetId: "Coche de empresa",
+    distanceKm: "Distancia (km)",
+    breakfasts: "Desayunos incluidos",
+    lunches: "Comidas incluidas",
+    dinners: "Cenas incluidas",
+    mealsHelp:
+      "Las comidas que paga la empresa o el anfitrión reducen la dieta.",
+    foreignDailyRate: "Dieta en el extranjero",
+    foreignDailyRateHelp:
+      "Importe por día completo en el país de destino según la tabla oficial. Obligatorio en viajes al extranjero.",
+    advance: "Anticipo entregado",
+    decision: "Decisión",
+    note: "Nota",
+    perDiemAccountId: "Cuenta de dietas",
+    mileageAccountId: "Cuenta de kilometraje",
+    accountHelp:
+      "Deja el campo vacío para que el contable elija la cuenta al registrar el asiento.",
+    orderNumber: "Viaje",
+    perDiem: "Dietas",
+    mileage: "Kilometraje",
+    total: "Total",
+    netDue: "Pendiente de pagar al empleado",
+    expenseReport: "Nota de gastos",
+    days: "Días",
+    day: "Día",
+    hours: "Horas",
+    allowance: "Dieta",
+    mealCut: "Descuento por comidas",
+    amount: "Importe",
+    profileId: "Normas del país",
+    legalBasis: "Base legal",
+    currency: "Moneda",
+    orders: "Viajes",
+    assetId: "Coche del registro de activos",
+    plate: "Matrícula",
+    fuel: "Combustible",
+    powerKw: "Potencia (kW)",
+    engineCc: "Cilindrada (cm³)",
+    firstRegistration: "Primera matriculación",
+    annualTaxBase: "Impuesto anual según la tabla de tramos",
+    annualTaxBaseHelp:
+      "Importe anual para este motor según la tabla oficial, antes de ajustes por antigüedad y combustible.",
+    businessUseFrom: "Uso profesional desde",
+    businessUseTo: "Uso profesional hasta",
+    from: "Origen",
+    to: "Destino",
+    driverEmployeeId: "Conductor",
+    travelOrderId: "Orden de viaje",
+    tripDate: "Fecha",
+    odometerStart: "Cuentakilómetros al inicio",
+    odometerEnd: "Cuentakilómetros al final",
+    tripPurpose: "Tipo de trayecto",
+    route: "Ruta",
+    fuelLitres: "Combustible (litros)",
+    fuelCost: "Coste del combustible",
+    km: "Km",
+    trips: "Trayectos",
+    businessKm: "Km profesionales",
+    privateKm: "Km particulares",
+    businessShare: "Porcentaje profesional",
+    consumption: "Litros cada 100 km",
+    findings: "Revisión del cuentakilómetros",
+    vehicleName: "Coche",
+    taxYear: "Ejercicio fiscal",
+    advancesPaid: "Pagos a cuenta ya realizados",
+    months: "Meses de uso",
+    agePercent: "Ajuste por antigüedad (%)",
+    fuelPercent: "Ajuste por combustible (%)",
+    exempt: "Exento",
+    missingBase: "Falta el importe anual",
+    tax: "Impuesto",
+    totalTax: "Impuesto del año",
+    balance: "Pendiente de pago",
+    dueDate: "Vencimiento",
+    frequency: "Pagos a cuenta el próximo año",
+    instalments: "Plazos de pago a cuenta",
+    number: "N.º",
+    savedAt: "Guardado",
+    odometer: "Cuentakilómetros",
+  },
+  frequency: {
+    NONE: "Sin pagos a cuenta",
+    QUARTERLY: "Trimestral",
+    MONTHLY: "Mensual",
+  },
+  list: {
+    title: "Viajes de trabajo",
+    titleShort: "Viajes",
+    description:
+      "Cada viaje de trabajo con su aprobación, dietas, kilometraje y liquidación.",
+    success: "Viajes cargados",
+    empty: "Aún no hay viajes de trabajo.",
+  },
+  get: {
+    title: "Viaje de trabajo",
+    titleShort: "Viaje",
+    description:
+      "Un viaje de trabajo con su aprobación, dietas, kilometraje e informe de gastos.",
+    success: "Viaje cargado",
+    trip: "El viaje",
+    money: "Cuánto cuesta",
+    openTraveller: "Abrir la ficha del viajero",
+    back: "Atrás",
+  },
+  create: {
+    title: "Solicitar un viaje de trabajo",
+    titleShort: "Nuevo viaje",
+    description:
+      "Indica adónde vas y cuándo. Las dietas y el kilometraje se calculan según las normas de tu país.",
+    success: "Viaje solicitado",
+    submit: "Solicitar aprobación",
+    more: "Comidas incluidas y anticipo",
+  },
+  decide: {
+    title: "Aprobar o rechazar un viaje",
+    titleShort: "Aprobar o rechazar",
+    description:
+      "Antes del viaje decide el responsable del empleado, un propietario o un administrador. Nadie aprueba su propio viaje.",
+    success: "Decisión guardada",
+    submit: "Guardar decisión",
+  },
+  settle: {
+    title: "Liquidar un viaje de trabajo",
+    titleShort: "Liquidar",
+    description:
+      "Indica la hora real de regreso, los km recorridos y las comidas. Se creará una nota de gastos con las dietas y el kilometraje. Adjunta allí los justificantes de hotel y transporte.",
+    success: "Viaje liquidado",
+    submit: "Liquidar el viaje",
+    openReport: "Abrir la nota de gastos",
+    meals: "Comidas que no pagaste",
+    accounts: "Cuentas para la contabilidad",
+  },
+  vehicle: {
+    title: "Registrar un coche de empresa",
+    titleShort: "Coche de empresa",
+    description:
+      "Añade la matrícula, el motor y la fecha de primera matriculación de un coche del registro de activos. El libro de ruta y el impuesto de circulación usan estos datos.",
+    success: "Coche guardado",
+    submit: "Guardar coche",
+  },
+  logbook: {
+    title: "Libro de ruta",
+    titleShort: "Libro de ruta",
+    description:
+      "Cada trayecto de un coche de empresa con lecturas del cuentakilómetros, porcentaje profesional y repostajes.",
+    success: "Libro de ruta cargado",
+    show: "Ver libro de ruta",
+    empty: "Aún no hay trayectos para este coche.",
+    noFindings: "Las lecturas del cuentakilómetros cuadran.",
+    chooseCar: "Elige un coche de empresa para ver sus trayectos.",
+  },
+  trip: {
+    title: "Registrar un trayecto",
+    titleShort: "Nuevo trayecto",
+    description:
+      "Una línea por trayecto: fecha, ruta, lecturas del cuentakilómetros y combustible. La lectura inicial debe coincidir con la final del trayecto anterior.",
+    success: "Trayecto registrado",
+    submit: "Registrar trayecto",
+    finding:
+      "Revisa el cuentakilómetros. Hay una diferencia de {{km}} km con el trayecto anterior.",
+    fuel: "Combustible repostado en este viaje",
+  },
+  motorTax: {
+    title: "Impuesto de circulación",
+    titleShort: "Impuesto de circulación",
+    description:
+      "Impuesto anual de los coches de empresa de uso profesional, con ajustes por antigüedad y combustible, saldo tras los pagos a cuenta y pagos a cuenta del año siguiente.",
+    success: "Impuesto calculado",
+    submit: "Calcular",
+    noVehicles: "Este año no se usó ningún coche de empresa para trabajo.",
+    missingBase:
+      "A algunos coches les falta el importe anual de la tabla de tramos. Añádelo en la ficha de cada coche antes de presentar la declaración.",
+  },
+  draft: {
+    title: "Borrador para revisar",
+    notice:
+      "Los importes y las normas del perfil del país son provisionales. Pide a tu gestor o asesor fiscal que los revise antes de pagar o presentar nada.",
+  },
+  errors: {
+    validation: {
+      title: "Revisa los datos",
+      description: "Faltan campos o no son válidos.",
+    },
+    network: {
+      title: "Problema de conexión",
+      description: "La solicitud no llegó al servidor. Inténtalo de nuevo.",
+    },
+    unauthorized: {
+      title: "Inicia sesión",
+      description: "Inicia sesión para gestionar viajes de trabajo.",
+    },
+    forbidden: {
+      title: "Sin acceso",
+      description: "Tu rol en esta empresa no permite esta acción.",
+    },
+    notFound: {
+      title: "No encontrado",
+      description:
+        "El viaje, el coche o la empresa no existe o no tienes acceso.",
+    },
+    server: {
+      title: "Error del servidor",
+      description: "Algo falló por nuestra parte. Inténtalo en un momento.",
+    },
+    unknown: {
+      title: "Error inesperado",
+      description: "Ocurrió algo inesperado.",
+    },
+    unsavedChanges: {
+      title: "Cambios sin guardar",
+      description: "Guarda o descarta primero tus cambios.",
+    },
+    conflict: {
+      title: "Conflicto",
+      description:
+        "El registro cambió mientras tanto. Recarga la página e inténtalo de nuevo.",
+    },
+    notConfigured:
+      "Aún faltan las normas de viaje para {{country}}. Pide a tu gestor que las añada al perfil del país.",
+    notConfiguredCurrency:
+      "Las normas de viaje solo valen para contabilidades en {{currency}}.",
+    motorTaxNotFiled:
+      "En este país las empresas no presentan declaración; la administración liquida el impuesto por cada vehículo.",
+    noEmployee:
+      "No tienes ficha de empleado en esta empresa. Pide a Recursos Humanos que vincule tu cuenta.",
+    employeeInvalid: "Esta persona no es un empleado activo de la empresa.",
+    notSelfService:
+      "Solo propietarios, administradores y contables registran viajes para otros.",
+    returnBeforeDeparture: "El regreso debe ser posterior a la salida.",
+    foreignRateMissing:
+      "Para este viaje al extranjero, indica el importe por día completo en {{country}} según la tabla oficial.",
+    vehicleRequired: "Elige el coche de empresa para este viaje.",
+    vehicleInvalid:
+      "Este coche no figura en el registro de activos de la empresa.",
+    wrongStatus:
+      "Este viaje está en estado {{status}} y no se puede cambiar así.",
+    ownTrip: "Nadie aprueba su propio viaje.",
+    notApprover:
+      "Solo el responsable del empleado, un propietario o un administrador decide sobre un viaje.",
+    accountInvalid: "Esta cuenta no existe en el plan contable de la empresa.",
+    odometerOrder: "La lectura final no puede ser menor que la inicial.",
+    vehicleNotRegistered:
+      "Registra primero el coche con la matrícula, el motor y la fecha de primera matriculación.",
+    orderInvalid: "Esta orden de viaje no pertenece a la empresa.",
+  },
+};

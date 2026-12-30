@@ -1,0 +1,425 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    payment: "platba",
+    bill: "dodavatelska-faktura",
+    ap: "zavazky",
+    paymentBatch: "platobny-balik",
+    sepa: "sepa",
+  },
+  disclaimer:
+    "Nahrajte súbor do internet bankingu. Pred potvrdením tam skontrolujte IBAN-y a sumy.",
+  enums: {
+    batchStatus: {
+      DRAFT: "Koncept",
+      PENDING_APPROVAL: "Čaká na schválenie",
+      APPROVED: "Schválený",
+      EXPORTED: "Exportovaný",
+      CANCELLED: "Zrušený",
+    },
+    approvalAction: {
+      approve: "Schváliť",
+      reject: "Zamietnuť",
+      cancel: "Zrušiť dávku",
+    },
+    exportFormat: {
+      sepa_pain001: "SEPA pain.001.001.03 XML",
+      csv: "CSV prehľad platieb",
+      json: "JSON prehľad platieb",
+    },
+  },
+  errors: {
+    supplierIbanReviewRequired:
+      "Účet na úhradu faktúry {{billNumber}} sa zmenil. Pred uvoľnením platby overte IBAN dodávateľa v audítorských kontrolách.",
+    validation: {
+      title: "Chyba validácie",
+      description: "Skontrolujte údaje platobného balíka a skúste znova.",
+    },
+    unauthorized: {
+      title: "Nie ste prihlásený",
+      description: "Prihláste sa na správu platobných balíkov.",
+    },
+    forbidden: {
+      title: "Prístup zamietnutý",
+      description: "Na túto akciu s platobným balíkom nemáte oprávnenie.",
+    },
+    notFound: {
+      title: "Nenájdené",
+      description: "Platobný balík alebo faktúra sa nenašli.",
+    },
+    conflict: {
+      title: "Konflikt",
+      description: "Stav platobného balíka neumožňuje túto akciu.",
+    },
+    server: {
+      title: "Chyba servera",
+      description: "Platobný balík sa nepodarilo spracovať. Skúste znova.",
+    },
+    unknown: {
+      title: "Neznáma chyba",
+      description: "Vyskytla sa neočakávaná chyba.",
+    },
+    network: {
+      title: "Chyba siete",
+      description: "Skontrolujte pripojenie a skúste znova.",
+    },
+    unsavedChanges: {
+      title: "Neuložené zmeny",
+      description: "Máte neuložené zmeny.",
+    },
+    emptyItems: "Vyberte aspoň jednu faktúru.",
+    duplicateBillInRequest:
+      "Faktúra {{billId}} je v tomto balíku uvedená viackrát.",
+    billNotFound: "Faktúra {{billId}} sa v tejto spoločnosti nenašla.",
+    billNotApproved:
+      "Faktúra {{billNumber}} má stav {{status}} a pred zaradením do platobného balíka musí byť v stave APPROVED.",
+    mixedCurrencies:
+      "Faktúry v {{first}} a {{other}} uhraďte v samostatných dávkach.",
+    billZeroOpenAmount: "Faktúra {{billNumber}} je už celá uhradená.",
+    amountExceedsOpen:
+      "Požadovaná suma {{requested}} pre faktúru {{billNumber}} prekračuje jej otvorený zostatok {{open}}.",
+    billInActiveBatch: "Faktúra {{billNumber}} je už v dávke {{batchNumber}}.",
+    missingDebtorIban:
+      "Nevieme, z ktorého účtu platiť. Zadajte svoj IBAN tu alebo ho raz uložte v nastaveniach platieb.",
+    invalidDebtorIban:
+      "Váš IBAN {{iban}} nie je platný. Skontrolujte preklepy.",
+    invalidDebtorBic: "BIC platiteľa {{bic}} je neplatný.",
+    missingCreditorIban: "Zadajte IBAN dodávateľa pre faktúru {{billNumber}}.",
+    invalidCreditorIban:
+      "IBAN dodávateľa {{iban}} pri faktúre {{billNumber}} nie je platný. Skontrolujte preklepy.",
+    invalidCreditorBic:
+      "BIC príjemcu {{bic}} pre faktúru {{billNumber}} je neplatný.",
+    selfApprovalForbidden:
+      "Túto dávku ste vytvorili vy, preto ju musí schváliť niekto iný z firmy.",
+    staleRevision:
+      "Niekto medzitým dávku zmenil (verzia {{expected}}, teraz {{current}}). Načítajte stránku znova.",
+    invalidStatusTransition:
+      "Akcia {{action}} nie je povolená pri stave balíka {{status}}.",
+    billChangedSincePrep:
+      "Faktúra {{billNumber}} už nie je spôsobilá na úhradu (stav {{status}}, otvorený zostatok {{open}}, suma v balíku {{amount}}).",
+    exportRequiresApproved:
+      "Platobný balík musí byť pred exportom schválený (aktuálny stav: {{status}}).",
+    sepaRequiresEur:
+      "Bankový súbor (SEPA) funguje len pre eurá. Pre {{currency}} zvoľte CSV alebo JSON.",
+    invalidExecutionDate: "Vyberte deň, keď má banka odoslať peniaze.",
+  },
+  list: {
+    title: "Platobné dávky",
+    titleShort: "Platobné dávky",
+    description:
+      "Zaplaťte viac dodávateľských faktúr jedným bankovým súborom. Najprv ho schváli druhá osoba.",
+    success: {
+      title: "Platobné balíky načítané",
+      description: "Platobné balíky boli úspešne načítané.",
+    },
+    fields: {
+      companyId: {
+        label: "Spoločnosť",
+        description: "Filtrovať platobné balíky podľa spoločnosti",
+      },
+      status: {
+        label: "Stav",
+        description: "Filtrovať podľa stavu schválenia",
+        placeholder: "Všetky stavy",
+      },
+      currency: {
+        label: "Mena",
+        description: "Filtrovať podľa 3-písmenového ISO kódu meny",
+        placeholder: "Všetky meny",
+      },
+      page: {
+        label: "Strana",
+        description: "Číslo strany",
+      },
+      pageSize: {
+        label: "Veľkosť strany",
+        description: "Počet balíkov na stranu",
+      },
+    },
+    response: {
+      totalCount: "Celkom balíkov",
+      batches: "Platobné balíky",
+      batchNumber: "Platobná dávka",
+      status: "Stav",
+      currency: "Mena",
+      controlSum: "Spolu",
+      itemCount: "Faktúry",
+      requestedExecutionDate: "Úhrada dňa",
+      debtorIban: "Z účtu",
+      revision: "Revízia",
+      createdAt: "Vytvorené",
+    },
+    widget: {
+      prepareBatch: "Nová platobná dávka",
+      emptyTitle: "Zatiaľ žiadne platobné dávky",
+      emptyMessage:
+        "Vyberte schválené faktúry na úhradu a získajte jeden súbor pre banku.",
+      itemsCount: "{{count}} faktúr",
+      executionDate: "Úhrada {{date}}",
+    },
+  },
+  create: {
+    title: "Nová platobná dávka",
+    titleShort: "Nová platobná dávka",
+    description:
+      "Vyberte faktúry na spoločnú úhradu. Dávku schváli druhá osoba a potom získate súbor pre banku.",
+    success: {
+      title: "Dávka uložená",
+      description: "Zatiaľ sa nič neuhradilo. Teraz dávku schváli druhá osoba.",
+    },
+    fields: {
+      companyId: {
+        label: "Spoločnosť",
+        description: "Spoločnosť uhrádzajúca vybrané dodávateľské faktúry",
+      },
+      requestedExecutionDate: {
+        label: "Uhradiť dňa",
+        description: "Deň, keď má banka odoslať peniaze.",
+        placeholder: "2026-12-10",
+      },
+      debtorName: {
+        label: "Majiteľ účtu",
+        description: "Majiteľ účtu (predvolene bankový profil spoločnosti)",
+        placeholder: "Z údajov vašej firmy",
+      },
+      debtorIban: {
+        label: "Váš IBAN",
+        description: "IBAN platobného účtu (overený Mod-97)",
+        placeholder: "Z údajov vašej firmy",
+      },
+      debtorBic: {
+        label: "Váš BIC",
+        description: "Voliteľný SWIFT/BIC kód platobnej banky",
+        placeholder: "Z údajov vašej firmy",
+      },
+      billIds: {
+        label: "ID schválených faktúr",
+        description:
+          "Voliteľný zoznam ID schválených faktúr s uloženými bankovými údajmi",
+      },
+      items: {
+        label: "Platobné inštrukcie",
+        description:
+          "Schválené faktúry s IBANom príjemcu, voliteľným BIC, sumou a poznámkou pre príjemcu",
+      },
+      idempotencyKey: {
+        label: "Kľúč idempotencie",
+        description:
+          "Voliteľný jedinečný kľúč na bezpečné opakovanie vytvorenia balíka",
+        placeholder: "batch-2026-12-run-1",
+      },
+      saveAsDraft: {
+        label: "Uložiť ako návrh",
+        description: "Zatiaľ len pre vás, bez žiadosti o schválenie.",
+      },
+      dryRun: {
+        label: "Len skontrolovať, neukladať",
+        description: "Ukáže, či sú všetky faktúry a čísla účtov správne.",
+      },
+    },
+    response: {
+      id: "ID balíka",
+      batchNumber: "Číslo balíka",
+      status: "Stav",
+      currency: "Mena",
+      itemCount: "Položky",
+      controlSum: "Kontrolný súčet",
+      revision: "Revízia",
+      dryRun: "Skúšobný beh",
+      idempotentReplay: "Vrátený existujúci balík",
+    },
+    widget: {
+      back: "Späť",
+      debtorSection: "Uhradiť z iného účtu",
+      billsSection: "Ktoré faktúry chcete uhradiť?",
+      selectCompanyFirst: "Vyberte firmu a zobrazia sa jej schválené faktúry.",
+      noApprovedBills:
+        "Žiadne schválené faktúry. Najprv schváľte dodávateľskú faktúru.",
+      selectBill: "Zaradiť",
+      creditorIban: "IBAN dodávateľa",
+      creditorBic: "BIC dodávateľa",
+      remittanceInfo: "Správa pre prijímateľa",
+      amount: "Suma platby",
+      summaryTitle: "Spolu",
+      selectedCount: "Faktúry",
+      controlSum: "Na úhradu",
+      currencyLabel: "Mena balíka",
+      submitButton: "Vytvoriť dávku",
+      dryRunTitle: "Všetko je v poriadku",
+      dryRunMessage:
+        "Faktúry: {{count}}, spolu {{total}}. Zatiaľ sa nič neuložilo. Vytvorte dávku nižšie.",
+      idempotentReplay:
+        "Bol vrátený existujúci balík pre tento kľúč idempotencie.",
+      viewBatch: "Otvoriť dávku",
+      prepareAnother: "Pripraviť ďalší balík",
+      billTotalLabel: "Celkom faktúra: {{amount}}",
+      noGlMutationNotice:
+        "Príprava platobného balíka nikdy nemení zostatky dodávateľských faktúr ani zápisy v hlavnej knihe.",
+      savedAccount: "Uložené pri dodávateľovi",
+    },
+  },
+  get: {
+    title: "Platobná dávka",
+    titleShort: "Platobná dávka",
+    description:
+      "Ktoré faktúry sa platia spolu, z ktorého účtu a kto to schválil.",
+    success: {
+      title: "Platobná dávka načítaná",
+      description: "Platobná dávka načítaná",
+    },
+    fields: {
+      batchId: {
+        label: "Platobná dávka",
+        description: "Dávka, o ktorú ide.",
+      },
+    },
+    response: {
+      id: "ID balíka",
+      batchNumber: "Číslo balíka",
+      status: "Stav",
+      currency: "Mena",
+      debtorName: "Názov platiteľa",
+      debtorIban: "IBAN platiteľa",
+      debtorBic: "BIC platiteľa",
+      requestedExecutionDate: "Dátum vykonania",
+      itemCount: "Položky",
+      controlSum: "Kontrolný súčet",
+      revision: "Revízia",
+      exportSha256: "SHA-256 exportu",
+    },
+    widget: {
+      back: "Späť",
+      submit: "Zobraziť",
+      reviewAndApprove: "Skontrolovať a schváliť",
+      exportFile: "Získať súbor pre banku",
+      selfApprovalNoticeTitle: "Schváliť musí niekto iný",
+      selfApprovalNoticeBody:
+        "Túto dávku ste vytvorili vy. Skontroluje ju iný vlastník alebo správca firmy, potom dostanete súbor pre banku.",
+      metricTotal: "Spolu",
+      metricExecutionDate: "Zaplatiť dňa",
+      metricRevision: "Verzia",
+      detailsSection: "Platba",
+      debtorName: "Majiteľ účtu",
+      debtorIban: "Platí sa z účtu",
+      debtorBic: "BIC",
+      preparedBy: "Vytvoril(a)",
+      approvedBy: "Schválil(a)",
+      approvalNote: "Poznámka",
+      exportedBy: "Súbor pre banku vytvoril(a)",
+      exportSha256: "Kontrolný súčet súboru",
+      itemsSection: "Faktúry v tejto dávke",
+      supplier: "Dodávateľ",
+      billNumber: "Faktúra",
+      creditorIban: "Účet dodávateľa",
+      creditorBic: "BIC príjemcu",
+      remittanceInfo: "Správa pre príjemcu",
+      endToEndId: "End-to-End ID",
+      amount: "Suma",
+      openAtPrep: "Otvorené pri príprave",
+    },
+  },
+  approve: {
+    title: "Schváliť alebo zamietnuť dávku",
+    titleShort: "Schváliť",
+    description: "Dávku musí schváliť niekto iný ako jej autor.",
+    success: {
+      title: "Rozhodnutie uložené",
+      description: "Rozhodnutie uložené",
+    },
+    fields: {
+      batchId: {
+        label: "Platobná dávka",
+        description: "Dávka, o ktorú ide.",
+      },
+      action: {
+        label: "Rozhodnutie",
+        description:
+          "Po zamietnutí alebo zrušení sa faktúry uvoľnia pre inú dávku.",
+      },
+      expectedRevision: {
+        label: "Verzia",
+        description:
+          "Verzia, ktorú ste videli. Ak dávku medzitým niekto zmenil, nič sa neschváli.",
+      },
+      note: {
+        label: "Poznámka",
+        description: "Voliteľné. Zostane uložená pri dávke.",
+        placeholder: "Overené IBANy dodávateľov a sumy faktúr",
+      },
+    },
+    response: {
+      id: "ID balíka",
+      batchNumber: "Číslo balíka",
+      status: "Stav",
+      revision: "Revízia",
+      approvedByUserId: "Schválil",
+      approvedAt: "Schválené dňa",
+      approvalNote: "Poznámka ku kontrole",
+    },
+    widget: {
+      back: "Späť",
+      submitApprove: "Schváliť",
+      submitReject: "Zamietnuť",
+      submitCancel: "Zrušiť dávku",
+      makerCheckerNotice:
+        "Pred schválením sa znova overí, či je každá faktúra stále neuhradená a schválená.",
+      selfApprovalBlocked:
+        "Túto dávku ste vytvorili vy, preto ju musí schváliť niekto iný z firmy.",
+      batchSummary: "{{batchNumber}} · {{count}} faktúr · {{total}}",
+      viewBatch: "Späť na dávku",
+      exportNow: "Získať súbor pre banku",
+    },
+  },
+  export: {
+    title: "Získať súbor pre banku",
+    titleShort: "Získať súbor pre banku",
+    description: "Získajte súbor, ktorý nahráte do internetbankingu.",
+    success: {
+      title: "Súbor je pripravený",
+      description:
+        "Nahrajte súbor do internet bankingu. Pred potvrdením tam skontrolujte IBAN-y a sumy.",
+    },
+    fields: {
+      batchId: {
+        label: "Platobná dávka",
+        description: "Dávka, o ktorú ide.",
+      },
+      format: {
+        label: "Typ súboru",
+        description:
+          "Pri platbách v eurách banky prijímajú SEPA XML. CSV a JSON fungujú pre každú menu.",
+      },
+    },
+    response: {
+      batchId: "ID balíka",
+      batchNumber: "Číslo balíka",
+      status: "Stav",
+      format: "Formát",
+      fileName: "Názov súboru",
+      mimeType: "MIME typ",
+      currency: "Mena",
+      itemCount: "Faktúry",
+      controlSum: "Spolu",
+      sha256: "SHA-256 odtlačok",
+      content: "Obsah súboru",
+      disclaimer: "Upozornenie k nahratiu do banky",
+      exportedAt: "Exportované dňa",
+    },
+    widget: {
+      back: "Späť",
+      generateButton: "Vytvoriť súbor",
+      downloadButton: "Stiahnuť {{fileName}}",
+      copyButton: "Kopírovať obsah súboru",
+      copiedButton: "Skopírované",
+      copyFailedButton: "Kopírovanie zlyhalo",
+      previewButton: "Zobraziť obsah súboru",
+      sha256Label: "Kontrolný súčet súboru",
+      fileNameLabel: "Názov súboru",
+      formatLabel: "Formát",
+      disclaimerTitle: "Zatiaľ nie je nič zaplatené",
+      nonEurNotice: "SEPA XML funguje len pre dávky v eurách.",
+      viewBatch: "Späť na dávku",
+    },
+  },
+};

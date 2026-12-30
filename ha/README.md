@@ -1,0 +1,157 @@
+# Two-node high availability
+
+Both nodes run Caddy, the app and authoritative PowerDNS. PostgreSQL has one
+writer and a physical streaming standby. Both apps normally use the writer,
+Redis and MinIO on S1 over WireGuard. On writer loss, the S2 host watcher can
+promote the standby and switch the S2 app to its local backends. A fenced S1
+returns as a standby after supervised rejoin.
+
+| Area                  | Source                                                                                                                                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routing and admission | [Caddy site, label carrier, shared snippets and readiness](edge-lb/README.md)                                                                                                                                     |
+| Authoritative DNS     | [PowerDNS and health checks](edge-dns/README.md)                                                                                                                                                                  |
+| Network and data      | [WireGuard templates](wireguard/), [Postgres standby helper](postgres/s2-streaming-replica.sh), [shared backends](edge-lb/docker-compose.shared-backends.yml), [S2 app overlay](edge-lb/docker-compose.s2-ha.yml) |
+| Failover and fencing  | [Host watcher, witness, peer command and mailer](failover/)                                                                                                                                                       |
+| Evidence and alerts   | [Browser smoke](edge-smoke/README.md), [path evidence](path-evidence/), [host evidence and edge reports](edge-lb/), [workstation monitoring](monitoring/README.md)                                                |
+
+## Prepare the pair
+
+1. Copy `ha/ha.local.env.example` to `ha/ha.local.env` and fill in the domain,
+   addresses, SSH targets, Caddy paths and container names. Keep the file
+   private. Set `HA_LOCAL_ENV` on hosts that store it outside the checkout.
+   Install the role-specific settings from `ha/failover/ha.env.*.example` in
+   `/etc/ha-failover/ha.env`. Keep mail credentials in
+   `/etc/ha-failover/secrets.env` and restrict access to both files.
+2. Exchange WireGuard public keys and render each server's `wg0` template.
+   Verify the handshake and bidirectional transfer. Bind backend services
+   to the private interface and keep overlay data paths separate from any
+   co-hosted app. Preserve the S1 WireGuard traffic shaping for bulk transfers.
+3. Bring up the writer, then create S2's streaming standby using the same
+   PostgreSQL image and an empty next-vibe standby volume. Verify recovery
+   state and replay. Configure S2's Redis and MinIO for operation after
+   promotion. Verify object copies before relying on them for failover.
+4. Stage [the Caddy site and label carrier](edge-lb/README.md). Install the
+   readiness companion and verify each origin and its relay. Caddy answers
+   its own ACME HTTP-01 challenges and forwards unknown tokens to the peer
+   once. Keep HTTP/3 out of the public protocol list while S1 lacks a UDP
+   listener and the S2 published UDP port has no listener behind it.
+5. Copy `ha/edge-dns/zone.records.example` to `zone.records.local` and supply
+   the complete static records. Run `bash ha/install.sh dns s1 --dry-run` and
+   repeat for S2. Bring up DNS with the same command without `--dry-run`.
+   Confirm both authorities answer the complete zone and respond correctly
+   when a node is drained before delegating the domain.
+6. Install the failover controller and witness, configured peer command and
+   standalone mailer before enabling `ha-failover-watch.service` on the two
+   nodes. Verify each node sees itself and its peer in the expected role.
+   Install the readiness unit with `HA_LIB_DIR` rendered into its service file.
+   Use `bash ha/install.sh install evidence` for the host collector and edge
+   failure reporter. Follow with `bash ha/install.sh check evidence` and confirm
+   local archive output and notification delivery.
+
+## Install and test monitoring
+
+On a prepared node, install browser smoke and network path evidence together:
+
+```bash
+bash ha/install.sh install --dry-run
+bash ha/install.sh install
+bash ha/install.sh check
+```
+
+The installer uses the configured node role to preserve timer offsets.
+Use the `edge-smoke` or `path-evidence` operand to manage either set alone.
+`bash ha/install.sh uninstall` removes the managed units and files and
+preserves the collected evidence. Use `ha-edge-smoke test-run` for a pinned
+browser check without changing the alert state.
+
+Run portable checks with `bash ha/install.sh test`. The
+[routing guide](edge-lb/README.md) lists the additional Caddy tests.
+
+## Deploy and roll back
+
+Release an app image from a pinned commit with `vibe image-push`. The rollout
+preflights the serving peer, stages release assets, drains new work from one
+node and waits for active work before recreating the app. It verifies
+readiness, stages the returning app's assets and verifies the edge before
+moving traffic. The return step checks and clears any leftover app drain
+request before allowing the node to serve again.
+
+`vibe image-push` first checks the exported commit: generated output,
+`vibe check --full`, then the release tests
+(`src/vibe/tooling/testing/ci/run-release.sh`) against disposable databases on
+this machine. A failure stops it and names the failed tests. A passed commit
+keeps its result and is not tested again.
+
+`vibe ops-deploy --mode=roll` is the same rollout with these conditions first:
+
+- no hold file (`VIBE_OPS_DEPLOY_HOLD`),
+- every commit in `--includes` is there, none in `--excludes`,
+- the live database has no migration the commit lacks, and the number of new
+  ones equals `--newMigrations`,
+- enough free memory (`VIBE_OPS_DEPLOY_FREE_MEMORY_GB`), it waits for that.
+
+A rollback needs none of this.
+
+Once the browser check has passed, the rollout installs the evidence set of the
+same commit on its nodes. A rollback installs the set of the restored release.
+A failure there only warns: the node keeps its previous collectors, and its
+file check reports the difference.
+
+`vibe ops-deploy --mode=resume` reads both nodes and brings the drained node
+back before replacing the serving peer. `vibe ops-deploy --mode=rollback`
+uses the recorded rollback images and the same drain sequence. Database
+migrations remain applied. For manual recovery of a stopped app, use
+`bash scripts/ha-node-drain.sh rollback` on its host checkout.
+
+Apply host configuration changes one drained node at a time. Save its prior
+configuration, image and unit files first. For Caddy snippets, use
+`bash ha/install.sh routing s1` or `bash ha/install.sh routing s2` on that
+node. The installer validates the assembled settings, reloads and reads them
+back. It restores the prior snippets if a step fails. Check pinned public
+traffic, readiness, local DNS and streaming through the edge before undraining.
+
+## Scheduled tasks on S2
+
+S1 runs the scheduled tasks. By default S2 looks every minute and runs tasks
+S1 has left overdue for its whole pulse interval plus 30 seconds. Both nodes need the same
+`PULSE_INTERVAL_MINUTES`. Background agents stay on S1. A promotion sets
+`HA_TASK_RUNNER=true`, which makes S2 the full runner and overrides this
+setting.
+
+Set `HA_TASK_STANDBY=false` in the S2 `.env` and recreate the S2 app to opt
+out. The start log shows `Task Runner STANDBY` by default or `DISABLED` with
+the opt-out.
+
+Task History (`cron-history`) marks every run S2 took over. Its data field
+`triggeredBy` is `standby` for those runs and `pulse` for runs of the full
+runner. The five-minute silence alert ignores runs S2 took over, so it still
+reports a stopped S1.
+
+A task that was idle when S1 stopped runs on S2 after its overdue time. A task
+S1 was working on is released first: the watchdog ends a run without progress
+after 15 minutes, or two minutes after the task's own time limit if that is
+later. S2 then runs it again. What was done stays done:
+
+- **Refunds and credits** are asked for or booked under a fixed key, so each
+  arrives once.
+- **Mails** are recorded before they leave. Nobody gets one twice. The one
+  person whose mail was leaving at that moment may get none. Everyone after
+  that person gets theirs from S2.
+- **Recurring invoices** are written once. The mail with the invoice that was
+  leaving at that moment may be missing: send it again from the invoice.
+- **Provider lookups** such as the model catalog scan start over.
+
+## Failover and rejoin
+
+Use `ha-failover status` for role, replication and peer reachability.
+`ha-failover promote --dry-run` checks the standby and the failover
+preconditions. The watchdog checks the current writer on independent paths
+and asks a witness before promoting. During planned writer maintenance,
+hold promotion on S2 and clear the hold when the primary is healthy.
+
+Keep the former writer fenced with the app stopped. Preserve its old volume
+for recovery. With S2 authoritative, expose its PostgreSQL only on WireGuard
+and allow the S1 replication role. Base-back up S1 from S2 with the same
+PostgreSQL image and a physical replication slot. Start S1 in recovery and
+confirm it is following S2. Reconcile object versions, deletes and
+replication direction before a separate supervised switchback.

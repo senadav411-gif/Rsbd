@@ -1,0 +1,141 @@
+import type { PGlite } from "@electric-sql/pglite";
+import { createTestDatabase } from "next-vibe/tooling/testing/testing-suite/test-database";
+import { afterAll, beforeAll, expect, mock, test } from "bun:test";
+import { drizzle } from "drizzle-orm/pglite";
+import { defaultLocale } from "next-vibe/core/i18n/core/config";
+import { UserRole } from "next-vibe/identity/roles/enum";
+import { createEndpointLogger } from "next-vibe/logger/server";
+import { Platform } from "next-vibe/platforms/platforms";
+import { AnalyticsRange } from "next-vibe/unified-ui/analytics/enum";
+
+let pg: PGlite;
+afterAll(() => pg.close());
+
+const id = (n: number): string =>
+  `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+
+beforeAll(async () => {
+  pg = await createTestDatabase();
+  mock.module("next-vibe/database", () => ({ db: drizzle(pg) }));
+  await pg.exec(`
+    -- Exercise the report's handling of two historical journeys for one account.
+    ALTER TABLE growth_journeys DROP CONSTRAINT growth_journeys_user_id_unique;
+
+    INSERT INTO users (id, created_at, email_verified, email, password, private_name, public_name, locale) VALUES
+      ('${id(901)}', '2026-11-28 01:00:00', true, 'original@example.invalid', 'x', 'Fixture', 'Fixture', 'en-GLOBAL'),
+      ('${id(902)}', '2026-11-25 01:00:00', true, 'second@example.invalid', 'x', 'Fixture', 'Fixture', 'en-GLOBAL');
+    INSERT INTO leads (id, created_at, converted_user_id, business_name, country, language, source) VALUES
+      ('${id(1)}', '2026-11-28 00:01:00', '${id(901)}', 'Fixture', 'US', 'en', 'enums.leadSource.website'),
+      ('${id(2)}', '2026-11-29 01:00:00', '${id(902)}', 'Fixture', 'US', 'en', 'enums.leadSource.website'),
+      ('${id(3)}', '2026-12-01 01:00:00', '${id(902)}', 'Fixture', 'US', 'en', 'enums.leadSource.website');
+    INSERT INTO growth_journeys (lead_id, user_id, first_channel, last_channel, first_channel_type, last_channel_type) VALUES
+      ('${id(1)}', '${id(901)}', 'original', 'original', 'enums.channelType.direct', 'enums.channelType.direct'),
+      ('${id(2)}', '${id(901)}', 'later', 'later', 'enums.channelType.direct', 'enums.channelType.direct');
+    UPDATE growth_journeys SET first_paid_at = '2026-11-29 12:00:00'
+      WHERE user_id = '${id(901)}';
+    INSERT INTO leads (id, created_at, business_name, country, language, source)
+      SELECT ('00000000-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid,
+        '2026-11-28 03:00:00'::timestamp, 'Fixture', 'US', 'en', 'enums.leadSource.website'
+      FROM generate_series(100, 125) g;
+    INSERT INTO growth_journeys (lead_id, first_channel, last_channel, first_channel_type, last_channel_type)
+      SELECT ('00000000-0000-4000-8000-' || lpad(g::text, 12, '0'))::uuid,
+        'fixture-' || g::text, 'fixture-' || g::text, 'enums.channelType.direct', 'enums.channelType.direct'
+      FROM generate_series(100, 125) g;
+  `);
+});
+
+test("source page, complete CSV and signup evidence share the authorized cohort", async () => {
+  const { default: definition } = await import("./definition");
+  const { AcquisitionReportRepository } = await import("./repository");
+  const { t } = definition.GET.scopedTranslation.scopedT(defaultLocale);
+  const logger = createEndpointLogger(false, defaultLocale);
+  const user = {
+    id: id(1),
+    leadId: id(1),
+    roles: [UserRole.ADMIN],
+    isPublic: false as const,
+  };
+  const bounds = {
+    range: AnalyticsRange.CUSTOM,
+    from: "2026-11-28",
+    to: "2026-11-30",
+  };
+  const read = (input: typeof definition.GET.types.RequestInput) =>
+    AcquisitionReportRepository.getReport(
+      definition.GET.requestSchema.parse({ ...bounds, ...input }),
+      t,
+      logger,
+      { user, platform: Platform.MCP },
+    );
+  const first = await read({
+    table: { search: "fixture-", sort: { column: "leads", direction: "desc" } },
+    evidence: { sourceKey: "original" },
+  });
+  const second = await read({
+    table: {
+      search: "fixture-",
+      sort: { column: "leads", direction: "desc" },
+      page: 2,
+      export: true,
+    },
+    evidence: { sourceKey: "later" },
+  });
+  expect(first.success).toBe(true);
+  expect(second.success).toBe(true);
+  if (!first.success || !second.success) {
+    return;
+  }
+  expect(first.data.kpis.signups).toEqual({ value: 1, previous: 1 });
+  expect(first.data.sourceTable?.total).toBe(26);
+  expect(first.data.sourceTable?.rows).toHaveLength(25);
+  expect(
+    second.data.sourceTable?.rows.map(({ cells }) => cells.dimension),
+  ).toEqual(["fixture-125"]);
+  expect(second.data.sourceTable?.csv?.match(/fixture-\d{3}/g)).toHaveLength(
+    26,
+  );
+  expect(first.data.signupEvidence?.result.total).toBe(1);
+  expect(first.data.signupEvidence?.result.rows[0]?.cells.accountId).toBe(
+    id(901),
+  );
+  expect(second.data.signupEvidence?.result.total).toBe(0);
+  expect(second.data.signupEvidence?.result.rows).toEqual([]);
+  const prior = await read({
+    from: "2026-11-25",
+    to: "2026-11-27",
+    evidence: { sourceMissing: true },
+  });
+  expect(
+    prior.success && prior.data.signupEvidence?.result.rows[0]?.cells.leadId,
+  ).toBeNull();
+  const allPayers = await read({ evidence: { metric: "payers" } });
+  const sourcePayers = await read({
+    channel: "original",
+    evidence: { metric: "payers", sourceKey: "original", breakdown: true },
+  });
+  expect(allPayers.success && allPayers.data.kpis.payers.value).toBe(1);
+  expect(allPayers.success && allPayers.data.signupEvidence?.result.total).toBe(
+    1,
+  );
+  expect(
+    sourcePayers.success && sourcePayers.data.signupEvidence?.result.total,
+  ).toBe(1);
+  expect(
+    sourcePayers.success &&
+      sourcePayers.data.signupEvidence?.result.rows[0]?.cells,
+  ).toMatchObject({
+    accountId: id(901),
+    firstPaidAt: "2026-11-29T12:00:00.000Z",
+  });
+  const invalid = await read({
+    table: { sort: { column: "not-a-column", direction: "asc" } },
+  });
+  expect(invalid.success).toBe(false);
+  const denied = await AcquisitionReportRepository.getReport(
+    definition.GET.requestSchema.parse({ ...bounds, evidence: {} }),
+    t,
+    logger,
+    { user: { ...user, roles: [UserRole.CUSTOMER] }, platform: Platform.MCP },
+  );
+  expect(denied.success).toBe(false);
+});

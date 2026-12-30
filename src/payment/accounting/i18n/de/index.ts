@@ -1,0 +1,163 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  saleType: "Verkauf",
+  feeType: "Anbietergebühr",
+  refundType: "Erstattung",
+  chargebackType: "Rückbuchung",
+
+  title: "Zahlungsbuchhaltung",
+  review: "Verifizierte Zahlungen prüfen oder buchen",
+  configure: "Katalogangebot zuordnen",
+  company: "Unternehmen",
+  product: "Katalogprodukt",
+  providerStripe: "Stripe",
+  providerNow: "NOWPayments",
+  providerWhop: "Whop",
+  currencyEur: "EUR",
+  currencyUsd: "USD",
+  currencyPln: "PLN",
+  currencyGbp: "GBP",
+  provider: "Zahlungsanbieter",
+  merchant: "Verifizierte Händlerkennung",
+  offer: "Angebots- oder Preis-ID",
+  currency: "Währung",
+  recognition: "Erfassung",
+  immediate: "Beim Verkauf als Erlös erfassen",
+  deferred: "Als Verbindlichkeit erfassen",
+  receivable: "Forderungskonto",
+  clearing: "Verrechnungskonto des Anbieters",
+  consideration: "Erlös- oder Verbindlichkeitskonto",
+  vat: "Umsatzsteuerkonto",
+  expense: "Aufwandskonto für Gebühren",
+  zeroTax: "Verkäufe ohne Steueraufschlüsselung mit 0 % buchen",
+  ids: "IDs der verifizierten Belege",
+  dryRun: "Nur Vorschau",
+  submit: "Ausführen",
+  findEvidence: "Belege suchen",
+  evidencePage: "Belegseite",
+  moreEvidence: "Nächste Seite",
+  previousEvidence: "Vorherige Seite",
+  evidencePageNumber: "Seite {{page}}",
+  evidenceEmpty:
+    "Verknüpfe ein Angebot mit diesem Unternehmen. Die zugehörigen bestätigten Zahlungen erscheinen hier.",
+  evidenceSearchEmpty: "Prüfe die Referenz oder leere das Suchfeld.",
+  clearEvidenceSearch: "Suche zurücksetzen",
+  searchReference: "Nach Zahlungsreferenz suchen",
+  salesOnly: "Nur Verkäufe",
+  selectEvidence: "Zahlungsbeleg auswählen",
+  selectedEvidence: "Ausgewählte Zahlung {{number}}",
+  removeEvidence: "Aus Auswahl entfernen",
+  openEvidence: "Geprüfte Zahlungsbelege öffnen",
+  sources: "Verifizierte Belege",
+  gross: "Bruttobetrag",
+  tax: "Steuerbetrag",
+  fee: "Anbietergebühr",
+  receipt: "Rechnungs- und Buchungsreferenzen",
+  posted: "Gebucht",
+  ready: "Buchungsbereit",
+  saved: "Angebot zugeordnet",
+  alreadyPosted: "Bereits gebucht",
+  forbidden: "Du hast keine Berechtigung für dieses Unternehmen.",
+  missingEvidence: "Der verifizierte Beleg ist nicht verfügbar.",
+  missingMapping: "Ordne ein passendes Händlerangebot und Produkt zu.",
+  unsupportedCurrency: "Prüfe die Währung und stimme den Umtausch separat ab.",
+  unmatchedTransaction: "Ordne vor der Buchung die geprüfte lokale Zahlung zu.",
+  unverifiedTax:
+    "Ermittle die geprüfte Steueraufteilung oder hinterlege ausdrücklich einen zulässigen Steuersatz von null.",
+  invalidAccounts: "Prüfe die aktiven Unternehmenskonten und ihre Zuordnung.",
+  periodClosed: "Öffne die Buchungsperiode oder gleiche das Belegdatum ab.",
+  unverifiedRefundAllocation:
+    "Ermittle die geprüfte Aufteilung der Erstattung oder gleiche sie mit dem ursprünglichen Verkauf ab.",
+  creditsGranted: "Gewährte Credits",
+  creditsConsumed: "Verbrauchte Credits",
+  deferredRefundNeedsReview:
+    "Prüfe, wie viel von der ursprünglichen Leistung oder dem Guthabenpaket schon genutzt wurde. Gleiche die Erstattung mit der verbleibenden Verbindlichkeit und den erfassten Erlösen ab.",
+  feeBillLinked: "Lieferantenrechnung verknüpft",
+  openFeeEntry: "Gebührenrechnung abstimmen",
+  openJournal: "Buchung öffnen",
+  openInvoice: "Rechnung öffnen",
+  openFeeBill: "Lieferantenrechnung öffnen",
+  feeNeedsBill:
+    "Erfasse die Gebührenrechnung als Eingangsrechnung. Prüfe vor dem Buchen die Steuer.",
+  taxRegimeConflict:
+    "Der Anbieter hat einem steuerbefreiten Unternehmen Steuer berechnet. Gleiche den Beleg ab.",
+  inconsistentEvidence:
+    "Die Belegdaten stimmen nicht mit der lokalen Zahlung überein.",
+  postingFailed:
+    "Die Buchung ist fehlgeschlagen. Prüfe den Beleg und versuch es noch einmal.",
+  missingProduct:
+    "Wähle ein aktives Produkt mit Artikelnummer und passendem Steuersatz.",
+  conflict: "Dieses Händlerangebot ist bereits zugeordnet.",
+  empty: "Keine passenden verifizierten Belege.",
+  intro:
+    "Ordne dem geprüften Händlerangebot ein Katalogprodukt zu und prüfe die Verkaufsvorschau.",
+  stripeTest: "Stripe-Testhändler",
+  stripeLive: "Stripe-Livehändler",
+  nowMerchant: "NOWPayments-Händler",
+  listError: "Buchungsbelege konnten nicht geladen werden",
+  detail: "Prüfe das Unternehmen und deine Eingaben.",
+  recognizedRevenue: "Erfasste Erlöse",
+  remainingLiability: "Verbleibende Verbindlichkeit",
+  recognitionTitle: "Vorausbezahlte Erlöse erfassen",
+  recognitionDescription:
+    "Hinterlege die Erlösregel und das Datum, ab dem sie gilt. Ohne diese Angaben siehst du eine Vorschau für den belegten Guthabenverbrauch.",
+  recognitionFrom: "Gültig ab (JJJJ-MM-TT)",
+  recognitionAccount: "Erlöskonto",
+  recognitionServicePeriods:
+    "Belegte Abo-Leistungszeiträume als Erlös erfassen",
+  recognitionExpiry: "Belegt verfallene Credits als Erlös erfassen",
+  recognitionEntries: "Guthabenbewegungen",
+  recognitionPreview: "Vorschau bereit",
+  recognitionPosted: "Erlös gebucht",
+  recognitionCurrent: "Keine neuen geeigneten Bewegungen",
+  recognitionPolicySaved: "Erlösregel gespeichert",
+  recognitionPolicyConflict:
+    "Das Datum überschneidet sich mit einer bestehenden Regel oder Buchung.",
+  recognitionPolicyMissing:
+    "Hinterlege eine Erlösregel, die am Tag der Bewegung gilt.",
+  recognitionEvidenceMissing: "Prüfe Verkauf, Zahlung und Guthabenbewegung.",
+  recognitionExpiryReview:
+    "Prüfe, ob das Guthaben verfallen ist und welche Regel gilt.",
+  recognitionServiceConflict:
+    "Der Zahlungsdienst hat widersprüchliche Leistungszeiträume oder Beträge gemeldet. Prüfe die ursprüngliche Rechnung, bevor du den Erlös erfasst.",
+  recognitionSubscriptionReview:
+    "Abo-Erlöse erfordern einen belegten Leistungszeitraum.",
+  recognitionInvalidAccounts:
+    "Wähle aktive Verbindlichkeits- und Erlöskonten für dieses Unternehmen.",
+  recognitionPeriodClosed:
+    "Öffne die Buchungsperiode, in die diese Bewegung fällt.",
+  recognitionForbidden:
+    "Du darfst für dieses Unternehmen keine Erlöse erfassen.",
+  recognitionFailed:
+    "Der Erlös konnte nicht erfasst werden. Prüfe den Beleg und versuch es noch einmal.",
+  chooseProvider: "Anbieter auswählen",
+  chooseCurrency: "Währung auswählen",
+  chooseRecognition: "Zeitpunkt der Erlöserfassung auswählen",
+  noVatAccount:
+    "Lege im Kontenplan ein aktives Umsatzsteuerkonto an, damit du es hier auswählen kannst.",
+  saveOffer: "Angebot speichern",
+  sectionOffer: "Angebot",
+  sectionBooks: "Buchungen",
+  sectionTax: "Steuer",
+  chooseAccount: "Konto wählen",
+  chooseProduct: "Produkt wählen",
+  chooseCompanyFirst: "Zuerst Firma wählen",
+  noMatchingAccount: "Kein passendes Konto im Kontenplan dieser Firma.",
+  noMatchingProduct: "Hier erscheinen nur aktive Produkte mit Artikelnummer.",
+  productHint:
+    "Das Produkt, das dieses Angebot verkauft. Seine Artikelnummer muss zum Anbieterangebot passen.",
+  receivableHint: "Forderung an den Kunden, bis der Anbieter auszahlt.",
+  clearingHint:
+    "Geld, das der Anbieter eingenommen, aber noch nicht ausgezahlt hat.",
+  considerationHint:
+    "Erlöskonto bei sofortiger Realisierung, Verbindlichkeit bei Abgrenzung.",
+  vatHint: "Optional. Nötig, wenn der Anbieter Umsatzsteuer meldet.",
+  expenseHint: "Optional. Bucht die Gebühren des Anbieters.",
+  merchantHelp: "Händler- oder Konto-ID aus dem Dashboard des Anbieters.",
+  merchantPlaceholder: "acct_1Nxxxxxxxx",
+  offerHelp: "Preis- oder Produkt-ID dieses Angebots beim Anbieter.",
+  offerPlaceholder: "price_1Pxxxxxxxx",
+  zeroTaxHelp:
+    "Nur für steuerfreie Produkte. Ohne diese Option warten solche Verkäufe auf Prüfung, bis der Anbieter einen geprüften Steuerbetrag liefert.",
+};

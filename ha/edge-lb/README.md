@@ -1,0 +1,45 @@
+# Caddy routing
+
+PowerDNS directs requests to either node. Caddy admits them to the local app
+when it can serve them and uses a verified HTTPS relay to its peer when
+routing calls for it. The readiness companion checks the renderer and its path
+to the database writer. The two loopback listeners serve the local origin and
+the accepted peer relay. Connections already established stay on their original
+upstream during a drain.
+
+| Source                                       | Role                                                             |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| `s1-site.caddy.tmpl`                         | S1's next-vibe site section in its static Caddyfile              |
+| `docker-compose.s2-edge.yml`                 | S2's persistent next-vibe labels for Caddy Docker Proxy          |
+| `routing/`                                   | Shared admission, retry, relay and log policies imported by both |
+| `caddy-http-only/`, `caddy-ws-close/`        | Patches and tests for the edge binaries                          |
+| `readiness.cjs`, `ha-app-readiness@.service` | Per-app probe for the edge admission path                        |
+
+## Install and verify
+
+Use the main [HA guide](../README.md) to render the node configuration and drain
+one node at a time. On that node, with the patched Caddy binary already running:
+
+```bash
+bash ha/install.sh routing s1  # use s2 on the second node
+```
+
+This stages the full snippet set, validates the assembled settings, reloads and
+verifies the live configuration. A write, validation, reload or readback failure
+restores the previous files. The stock Caddy variant requires an explicit
+`--stock` and is paired with the stock binary. The S1 site section and S2 label
+carrier have their own deployment steps. Preserve the rest of the Caddy
+configuration on hosts with additional sites.
+
+For local verification:
+
+```bash
+bash ha/install.sh test
+python3 ha/edge-lb/test-routing.py <patched-caddy-binary>
+python3 ha/edge-lb/test-routing-mixed.py <patched-caddy-binary> <installed-snippet-copy>
+python3 ha/edge-lb/test-s2-labels.py <caddy-docker-proxy-image>
+```
+
+The replica overlay and its site template belong to the optional fleet example
+in `scripts/ha-fleet.conf.example`. The two-node setup uses the site and carrier
+listed above.

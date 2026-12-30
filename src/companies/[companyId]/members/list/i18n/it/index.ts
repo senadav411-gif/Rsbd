@@ -1,0 +1,99 @@
+import { translations as companyTranslations } from "@/companies/i18n/it";
+
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  enums: {
+    companyType: companyTranslations.enums.companyType,
+    companyMemberRole: {
+      owner: "Proprietario",
+      admin: "Amministratore",
+      member: "Membro",
+      accountant: "Contabile",
+      viewer: "Sola lettura",
+    },
+  },
+  tags: {
+    companies: "Aziende",
+    members: "Membri",
+    list: "Elenco",
+  },
+  record: {
+    title: "Membro del team",
+    description: "Consulta il ruolo e gli accessi di questo membro.",
+    notFound: "Membro non trovato",
+  },
+  get: {
+    search: "Cerca membri del team",
+    title: "Membri del team",
+    titleShort: "Membri del team",
+    description: "Elenca tutti i membri di questa società",
+    companyId: {
+      label: "ID azienda",
+      description: "Azienda di cui vuoi consultare i membri.",
+    },
+    errors: {
+      validation: {
+        title: "Errore di convalida",
+        description: "L'ID dell'azienda non è valido.",
+      },
+      unauthorized: {
+        title: "Accesso richiesto",
+        description: "Accedi per visualizzare i membri dell'azienda",
+      },
+      forbidden: {
+        title: "Accesso negato",
+        description: "Non fai parte di questa azienda.",
+      },
+      conflict: {
+        title: "Conflitto",
+        description: "Conflitto tra i dati.",
+      },
+      server: {
+        title: "Errore del server",
+        description: "Qualcosa è andato storto. Riprova.",
+      },
+      unknown: {
+        title: "Errore sconosciuto",
+        description: "Si è verificato un errore imprevisto",
+      },
+      network: {
+        title: "Errore di rete",
+        description: "Controlla la connessione e riprova.",
+      },
+      notFound: {
+        title: "Società non trovata",
+        description: "Questa azienda non esiste.",
+      },
+      unsavedChanges: {
+        title: "Modifiche non salvate",
+        description: "Hai modifiche non salvate",
+      },
+    },
+    success: {
+      title: "Membri caricati",
+      description: "Ora puoi consultare l'elenco dei membri.",
+    },
+    response: {
+      id: "ID membro",
+      userId: "ID utente",
+      email: "Email",
+      name: "Nome",
+      role: "Ruolo",
+      isActive: "Attivo",
+      joinedAt: "Data di ingresso",
+    },
+    widget: {
+      title: "Membri del team",
+      invite: "Invita un membro",
+      updateRole: "Cambia ruolo",
+      remove: "Rimuovi",
+      active: "Attivo",
+      inactive: "Inattivo",
+      empty: {
+        title: "Nessun membro del team",
+        hint: "Invita i colleghi a collaborare alla contabilità e alle operazioni di questa azienda.",
+      },
+    },
+  },
+};

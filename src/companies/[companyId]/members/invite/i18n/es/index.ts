@@ -1,0 +1,96 @@
+import { translations as companyTranslations } from "@/companies/i18n/es";
+
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  enums: {
+    companyType: companyTranslations.enums.companyType,
+    companyMemberRole: {
+      owner: "Propietario",
+      admin: "Administrador",
+      member: "Miembro",
+      accountant: "Contable",
+      viewer: "Solo lectura",
+    },
+  },
+  tags: {
+    companies: "Empresas",
+    members: "Miembros",
+    invite: "Invitar",
+  },
+  post: {
+    title: "Invitar a un miembro",
+    titleShort: "Invitar a un miembro",
+    description:
+      "Invita a una persona que ya tenga cuenta con su correo electrónico.",
+    companyId: {
+      label: "ID de empresa",
+      description: "Empresa a la que quieres invitar a la persona.",
+    },
+    email: {
+      label: "Correo electrónico",
+      description:
+        "Correo de la cuenta de la persona a la que quieres invitar.",
+      placeholder: "colleague@company.com",
+    },
+    role: {
+      label: "Rol",
+      description: "Permisos que tendrá el nuevo miembro en la empresa.",
+      placeholder: "Elige un rol",
+    },
+    errors: {
+      validation: {
+        title: "Error de validación",
+        description: "Revisa el correo electrónico y prueba de nuevo",
+      },
+      unauthorized: {
+        title: "Inicia sesión",
+        description: "Inicia sesión para invitar a miembros",
+      },
+      forbidden: {
+        title: "Acceso denegado",
+        description:
+          "Solo los propietarios y administradores pueden invitar a nuevos miembros.",
+      },
+      conflict: {
+        title: "Ya es miembro",
+        description: "Este usuario ya es miembro de la empresa",
+      },
+      server: {
+        title: "Error del servidor",
+        description: "Algo ha fallado. Inténtalo de nuevo.",
+      },
+      unknown: {
+        title: "Error desconocido",
+        description: "Ocurrió un error inesperado",
+      },
+      network: {
+        title: "Error de red",
+        description: "Comprueba tu conexión e inténtalo de nuevo",
+      },
+      notFound: {
+        title: "Usuario no encontrado",
+        description: "No hay ninguna cuenta con este correo.",
+      },
+      unsavedChanges: {
+        title: "Cambios sin guardar",
+        description: "Tienes cambios sin guardar",
+      },
+    },
+    success: {
+      title: "Invitación procesada",
+      description:
+        "Si ya hay una cuenta con ese correo, la persona se ha añadido al equipo. Si aún no tiene cuenta, pídele que se registre con esa dirección y vuelve a invitarla.",
+    },
+    response: {
+      email: "Correo",
+      role: "Rol",
+    },
+    widget: {
+      back: "Volver a miembros",
+      invited: "Invitación procesada",
+      invitedHint:
+        "Si ya hay una cuenta con {{email}}, la persona se ha añadido al equipo. Si aún no tiene cuenta, pídele que se registre con esa dirección y vuelve a invitarla.",
+    },
+  },
+};

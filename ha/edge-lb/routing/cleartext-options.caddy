@@ -1,0 +1,6 @@
+# Stock Caddy options. Patched builds use ../caddy-http-only/cleartext-options.caddy.
+servers :80 {
+	protocols h1
+}
+import /data/ha-routing/loopback-http1.caddy
+import /data/ha-routing/log-redaction.caddy

@@ -1,0 +1,522 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  category: "Imposte",
+  endpointCategories: {
+    tax: "Imposte",
+    taxRates: "Aliquote",
+    taxReports: "Report fiscali",
+  },
+
+  rate: {
+    details: "Dati dell’aliquota",
+    create: {
+      title: "Crea aliquota",
+      titleShort: "Crea aliquota",
+      description: "Aggiungi un'aliquota per la tua azienda",
+      widget: {
+        save: "Crea aliquota",
+        backToList: "Torna alle aliquote",
+      },
+      companyId: {
+        label: "Società",
+        description: "Azienda a cui appartiene l'aliquota",
+        placeholder: "Scegli un’azienda",
+      },
+      name: {
+        label: "Nome",
+        description: "Nome descrittivo dell’aliquota",
+        placeholder: "Es. IVA 20%",
+      },
+      code: {
+        label: "Codice",
+        description: "Identificativo breve dell’aliquota",
+        placeholder: "Es. AT-VAT20",
+      },
+      type: {
+        label: "Tipo di imposta",
+        description: "La categoria delle imposte",
+        placeholder: "Scegli il tipo di imposta",
+      },
+      rate: {
+        label: "Aliquota",
+        description: "Aliquota in formato decimale (0.2 = 20%)",
+        placeholder: "0.2000",
+      },
+      country: {
+        label: "Paese",
+        description: "Paese in cui si applica l’aliquota (facoltativo)",
+        placeholder: "Es. AT",
+      },
+      region: {
+        label: "Regione",
+        description:
+          "Regione o stato in cui si applica l’aliquota (facoltativo)",
+        placeholder: "Es. Vienna",
+      },
+      isDefault: {
+        label: "Aliquota predefinita",
+        description:
+          "Usa questa aliquota come predefinita per i nuovi articoli",
+      },
+      response: {
+        id: "ID dell’aliquota",
+        code: "Codice dell’aliquota",
+        name: "Nome dell’aliquota",
+      },
+      success: {
+        title: "Aliquota creata",
+        description: "L'aliquota è stata aggiunta alla tua azienda",
+      },
+      errors: {
+        validation: {
+          title: "Errore di convalida",
+          description: "Controlla i dati che hai inserito e riprova",
+        },
+        unauthorized: {
+          title: "Autenticazione richiesta",
+          description: "Devi essere connesso",
+        },
+        forbidden: {
+          title: "Accesso negato",
+          description: "Non hai il permesso di gestire le aliquote",
+        },
+        notFound: { title: "Non trovato", description: "Società non trovata" },
+        conflict: {
+          title: "Codice duplicato",
+          description: "Esiste già un’aliquota con questo codice",
+        },
+        server: {
+          title: "Errore del server",
+          description: "Si è verificato un errore interno",
+        },
+        network: {
+          title: "Errore di rete",
+          description: "Si è verificato un errore di rete",
+        },
+        unknown: {
+          title: "Errore sconosciuto",
+          description: "Si è verificato un errore imprevisto",
+        },
+        unsavedChanges: {
+          title: "Modifiche non salvate",
+          description: "Hai modifiche non salvate",
+        },
+      },
+    },
+    list: {
+      title: "Aliquote fiscali",
+      titleShort: "Aliquote fiscali",
+      description: "Tutte le aliquote configurate per la tua azienda",
+      widget: {
+        actions: "Azioni",
+        retry: "Riprova",
+        previous: "Precedente",
+        next: "Successiva",
+        addRate: "Aggiungi un’aliquota",
+        labelDefault: "Predefinito",
+        labelActive: "Attivo",
+        labelInactive: "Inattivo",
+        labelEdit: "Modifica",
+        labelDelete: "Disattiva",
+        anyCountry: "Qualsiasi paese",
+        labelCompound: "Composta",
+        empty: "Ancora nessuna aliquota",
+        emptySetup:
+          "Configura le aliquote che la tua azienda applica in fattura.",
+        columnRate: "Aliquota",
+        columnTypeRateActions: "Tipo / Aliquota / Stato",
+        backToCatalog: "← Prodotti",
+      },
+      companyId: {
+        label: "Società",
+        description: "Azienda di cui vuoi consultare le aliquote",
+        placeholder: "Scegli un’azienda",
+      },
+      country: {
+        label: "Filtro Paese",
+        description: "Filtra per codice paese (opzionale)",
+        placeholder: "Es. AT",
+      },
+      type: {
+        label: "Filtro per tipo di imposta",
+        description: "Filtra per tipo di imposta (opzionale)",
+        placeholder: "Scegli il tipo di imposta",
+      },
+      page: {
+        label: "Pagina",
+        description: "Numero di pagina (a partire da 1)",
+      },
+      pageSize: {
+        label: "Per pagina",
+        description: "Risultati per pagina (max 100)",
+      },
+      response: {
+        total: "Totale",
+        rates: "Aliquote fiscali",
+        rate: {
+          id: "ID",
+          company: "Azienda",
+          name: "Nome",
+          code: "Codice",
+          type: "Tipologia",
+          rate: "Aliquota",
+          country: "Paese",
+          region: "Regione",
+          isDefault: "Predefinito",
+          isActive: "Attivo",
+          isCompound: "Composta",
+          createdAt: "Creato",
+          updatedAt: "Aggiornato",
+          validFrom: "Valida dal",
+          validTo: "Valida fino al",
+        },
+      },
+      success: {
+        title: "Aliquote caricate",
+        description: "Le aliquote sono state caricate",
+      },
+      errors: {
+        validation: {
+          title: "Errore di convalida",
+          description: "Controlla i dati che hai inserito e riprova",
+        },
+        unauthorized: {
+          title: "Autenticazione richiesta",
+          description: "Devi essere connesso",
+        },
+        forbidden: {
+          title: "Accesso negato",
+          description: "Non hai il permesso di consultare le aliquote",
+        },
+        notFound: { title: "Non trovato", description: "Società non trovata" },
+        conflict: {
+          title: "Conflitto",
+          description: "Si è verificato un conflitto",
+        },
+        server: {
+          title: "Errore del server",
+          description: "Si è verificato un errore interno",
+        },
+        network: {
+          title: "Errore di rete",
+          description: "Si è verificato un errore di rete",
+        },
+        unknown: {
+          title: "Errore sconosciuto",
+          description: "Si è verificato un errore imprevisto",
+        },
+        unsavedChanges: {
+          title: "Modifiche non salvate",
+          description: "Hai modifiche non salvate",
+        },
+      },
+      validOn: {
+        label: "Valida il",
+        description:
+          "Mostra solo le aliquote in vigore per legge in quel giorno",
+      },
+    },
+    update: {
+      title: "Modifica aliquota",
+      titleShort: "Modifica aliquota",
+      description: "Cambia un'aliquota",
+      widget: {
+        save: "Salva aliquota",
+        backToList: "Torna alle aliquote",
+        failed: "Aliquota non salvata",
+        subtitle: "{{company}} · {{code}}",
+        notFoundTitle: "Questa aliquota non esiste più",
+        notFoundMessage:
+          "È stata eliminata o appartiene a un’azienda a cui non hai accesso. Scegli un’aliquota dall’elenco.",
+        loadErrorTitle: "Impossibile caricare l’aliquota",
+      },
+      rateId: {
+        label: "ID dell’aliquota",
+        description: "ID dell'aliquota da aggiornare",
+        placeholder: "Scegli un’aliquota",
+      },
+      name: {
+        label: "Nome",
+        description: "Nome aggiornato dell’aliquota",
+        placeholder: "Es. IVA 20%",
+      },
+      rate: {
+        label: "Aliquota",
+        description: "Aliquota aggiornata in formato decimale (0.2 = 20%)",
+        placeholder: "0.2000",
+      },
+      isDefault: {
+        label: "Aliquota predefinita",
+        description:
+          "Usa questa aliquota come predefinita per i nuovi articoli",
+      },
+      isActive: {
+        label: "Attivo",
+        description: "Indica se l’aliquota è attiva",
+      },
+      response: {
+        updated: "Aggiornato",
+      },
+      success: {
+        title: "Aliquota aggiornata",
+        description: "L'aliquota fiscale è stata aggiornata",
+      },
+      errors: {
+        validation: {
+          title: "Errore di convalida",
+          description: "Controlla i dati che hai inserito e riprova",
+        },
+        unauthorized: {
+          title: "Autenticazione richiesta",
+          description: "Devi essere connesso",
+        },
+        forbidden: {
+          title: "Accesso negato",
+          description: "Non hai il permesso di gestire le aliquote",
+        },
+        notFound: {
+          title: "Non trovato",
+          description: "Aliquota non trovata",
+        },
+        conflict: {
+          title: "Conflitto",
+          description: "Si è verificato un conflitto",
+        },
+        server: {
+          title: "Errore del server",
+          description: "Si è verificato un errore interno",
+        },
+        network: {
+          title: "Errore di rete",
+          description: "Si è verificato un errore di rete",
+        },
+        unknown: {
+          title: "Errore sconosciuto",
+          description: "Si è verificato un errore imprevisto",
+        },
+        unsavedChanges: {
+          title: "Modifiche non salvate",
+          description: "Hai modifiche non salvate",
+        },
+      },
+    },
+    delete: {
+      title: "Disattiva aliquota",
+      titleShort: "Disattiva aliquota",
+      description:
+        "Smetti di usare un'aliquota. I documenti esistenti la mantengono.",
+      widget: {
+        backToList: "Torna alle aliquote",
+        warning:
+          "Stai per disattivare questa aliquota. Non puoi annullare l’operazione.",
+        confirmTitle: "Vuoi disattivare questa aliquota?",
+        confirmDescription:
+          "Le aliquote disattivate non si possono più applicare alle fatture. Le righe delle fatture esistenti conservano l’aliquota.",
+        confirmButton: "Sì, disattiva",
+        cancelButton: "Annulla",
+      },
+      rateId: {
+        label: "ID dell’aliquota",
+        description: "ID dell'aliquota da disattivare",
+        placeholder: "Scegli un’aliquota",
+      },
+      response: {
+        deleted: "Disattivato",
+      },
+      success: {
+        title: "Aliquota disattivata",
+        description: "L'aliquota fiscale è stata disattivata",
+      },
+      errors: {
+        validation: {
+          title: "Errore di convalida",
+          description: "Controlla i dati che hai inserito e riprova",
+        },
+        unauthorized: {
+          title: "Autenticazione richiesta",
+          description: "Devi essere connesso",
+        },
+        forbidden: {
+          title: "Accesso negato",
+          description: "Non hai il permesso di gestire le aliquote",
+        },
+        notFound: {
+          title: "Non trovato",
+          description: "Aliquota non trovata",
+        },
+        conflict: {
+          title: "Conflitto",
+          description: "Si è verificato un conflitto",
+        },
+        server: {
+          title: "Errore del server",
+          description: "Si è verificato un errore interno",
+        },
+        network: {
+          title: "Errore di rete",
+          description: "Si è verificato un errore di rete",
+        },
+        unknown: {
+          title: "Errore sconosciuto",
+          description: "Si è verificato un errore imprevisto",
+        },
+        unsavedChanges: {
+          title: "Modifiche non salvate",
+          description: "Hai modifiche non salvate",
+        },
+      },
+    },
+  },
+
+  figures: {
+    title: "Dati fiscali",
+    description:
+      "Dati per le dashboard: IVA da versare, imposte su vendite e acquisti e importi per aliquota.",
+    only: "Solo questi dati",
+    vatDue: {
+      label: "IVA da versare",
+      description: "Dalla dichiarazione IVA del periodo o del mese scorso",
+    },
+    byRate: "Imposta registrata per tipo e aliquota",
+  },
+  report: {
+    title: "Imposte per aliquota",
+    titleShort: "Imposte per aliquota",
+    description:
+      "Consulta le imposte registrate su fatture di vendita, note di credito, fatture fornitori e vendite alla cassa.",
+    widget: {
+      retry: "Ricarica il report",
+      scope:
+        "Per le fatture di vendita vale la data della registrazione collegata o la data di creazione. Per gli acquisti vale la data della fattura. Le vendite alla cassa seguono la data di completamento (UTC) e includono le righe con aliquota positiva o imposta registrata. Se una fattura emessa condivide la registrazione contabile, la vendita compare in fattura.",
+      empty:
+        "Qui compaiono fatture emesse, note di credito, fatture di acquisto e vendite alla cassa con imposta, raggruppate per aliquota.",
+      range: "Dal {{from}} al {{to}}",
+      total: "Totale",
+      previousMonth: "Mostra il mese precedente",
+      unknownRate: "Aliquota non determinabile",
+      run: "Genera report",
+      running: "Generazione del report…",
+      scopeHint:
+        "Confronta l’IVA su vendite e acquisti per aliquota, azienda e periodo.",
+      selectCompany: "Seleziona l’azienda per questo report.",
+      subtitle: "{{company}} · dal {{from}} al {{to}}",
+      errorTitle: "Impossibile caricare il report IVA",
+      emptyTitle: "Nessun documento con imposta in questo periodo",
+      back: "Indietro",
+      openVatReturn: "Apri bozza dichiarazione IVA",
+      period: {
+        label: "Periodo",
+        thisMonth: "Questo mese",
+        lastMonth: "Mese scorso",
+        thisQuarter: "Questo trimestre",
+        thisYear: "Quest’anno",
+        custom: "Personalizzato",
+      },
+      kpi: {
+        salesTax: "IVA a debito",
+        salesBase: "Vendite imponibili",
+        purchaseTax: "IVA a credito",
+        purchaseBase: "Acquisti imponibili",
+      },
+    },
+    currency: {
+      label: "Valuta",
+      placeholder: "Valuta aziendale",
+      description: "Per impostazione predefinita si usa la valuta aziendale.",
+    },
+    currencies: { EUR: "EUR", PLN: "PLN", USD: "USD", GBP: "GBP" },
+    companyId: {
+      label: "Azienda",
+      description: "Azienda per cui vuoi generare il report fiscale",
+      placeholder: "ID azienda",
+    },
+    dateFrom: {
+      label: "Da",
+      description: "Data di inizio del periodo del report",
+      placeholder: "Inizio del mese corrente",
+    },
+    dateTo: {
+      label: "A",
+      description: "Data di fine del periodo del report",
+      placeholder: "Oggi",
+    },
+    response: {
+      rows: "Righe del report",
+      row: {
+        direction: "Tipo di documento",
+        rate: "Aliquota",
+        taxableAmount: "Imponibile",
+        taxAmount: "Imposta",
+      },
+    },
+    success: {
+      title: "Report fiscale generato",
+      description: "Il report fiscale è pronto da consultare",
+    },
+    errors: {
+      validation: {
+        title: "Errore di convalida",
+        description: "La data finale non può precedere la data iniziale.",
+      },
+      unauthorized: {
+        title: "Autenticazione richiesta",
+        description: "Devi essere connesso",
+      },
+      forbidden: {
+        title: "Accesso al report fiscale richiesto",
+        description:
+          "Non hai il permesso di consultare il report fiscale di questa azienda.",
+      },
+      notFound: { title: "Non trovato", description: "Società non trovata" },
+      conflict: {
+        title: "Conflitto",
+        description: "Si è verificato un conflitto",
+      },
+      server: {
+        title: "Errore del server",
+        description: "Si è verificato un errore interno",
+      },
+      network: {
+        title: "Errore di rete",
+        description: "Si è verificato un errore di rete",
+      },
+      unknown: {
+        title: "Errore sconosciuto",
+        description: "Si è verificato un errore imprevisto",
+      },
+      unsavedChanges: {
+        title: "Modifiche non salvate",
+        description: "Hai modifiche non salvate",
+      },
+    },
+  },
+
+  enums: {
+    reportDirection: {
+      nonDeductible: "IVA sugli acquisti indetraibile",
+      reverseCharge: "IVA a debito da inversione contabile",
+      posSales: "Vendite alla cassa",
+      sales: "Fatture di vendita",
+      creditNotes: "Note di credito a clienti",
+      purchases: "Fatture fornitori",
+    },
+    taxType: {
+      vat: "IVA",
+      gst: "GST",
+      sales: "Imposta sulle vendite",
+      withholding: "Ritenuta alla fonte",
+      none: "Senza imposta o esente",
+    },
+  },
+
+  tags: {
+    tax: "imposte",
+    rate: "aliquota",
+    create: "creare",
+    list: "elenco",
+    update: "aggiornamento",
+    delete: "disattiva",
+    report: "report",
+  },
+};

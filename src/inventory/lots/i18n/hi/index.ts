@@ -1,0 +1,178 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    inventory: "स्टॉक",
+    lots: "लॉट",
+    fifo: "fifo",
+  },
+  trackingType: {
+    BATCH_LOT: "बैच",
+    SERIAL: "सीरियल नंबर",
+  },
+  status: {
+    OPEN: "स्टॉक में",
+    DEPLETED: "खत्म",
+    EXPIRED: "समाप्त अवधि",
+    QUARANTINED: "रोका गया",
+  },
+  expiryStatus: {
+    EXPIRED: "समाप्त अवधि",
+    EXPIRING_SOON: "जल्द समाप्त",
+    OK: "मान्य",
+    NONE: "कोई समाप्ति नहीं",
+  },
+  list: {
+    title: "बैच और सीरियल नंबर",
+    titleShort: "बैच",
+    description:
+      "हर डिलीवरी उसके बैच नंबर के साथ: कितना बचा है, कितने में आया और कब एक्सपायर होगा।",
+    success: "बैच लोड हो गए",
+    empty: "अभी कोई बैच नहीं है",
+    receiveAction: "बैच स्टॉक में लें",
+    consumeAction: "स्टॉक निकालें",
+    back: "वापस",
+    openLabel: "स्टॉक में",
+    expiringLabel: "एक्सपायर हो चुके या होने वाले",
+    emptyHint:
+      "बैच या सीरियल नंबर के साथ माल स्टॉक में लें। फिर दिखेगा कि क्या एक्सपायर हो रहा है और कितना बचा है।",
+  },
+  receive: {
+    title: "बैच या सीरियल नंबर स्टॉक में लें",
+    titleShort: "बैच लें",
+    description:
+      "आए हुए बैच या नंबर वाली एक वस्तु को उसकी लागत और समाप्ति तिथि के साथ स्टॉक में जोड़ता है।",
+    success: "स्टॉक में जोड़ दिया",
+    receivedNotice:
+      "लॉट {{lotNumber}} ({{quantity}} इकाइयाँ) {{warehouseName}} में प्राप्त हुआ।",
+    submitAction: "लॉट प्राप्त करें",
+    sectionTitle: "क्या आया",
+    backToList: "सभी लॉट",
+    receiveAnother: "एक और प्राप्त करें",
+    moreTitle: "और विवरण",
+  },
+  consume: {
+    title: "सबसे पुराना स्टॉक पहले निकालें",
+    titleShort: "स्टॉक निकालें",
+    description: "सबसे पुराने लॉट से माल निकालता है और उसकी लागत बुक करता है।",
+    success: "स्टॉक निकाला गया",
+    consumedNotice:
+      "{{sliceCount}} लॉट से {{quantity}} निकाले गए, लागत {{totalCost}}।",
+    replayNotice:
+      "आइडेंपोटेंट रीप्ले: कुंजी {{idempotencyKey}} के लिए मौजूदा FIFO आवंटन लौटाया गया।",
+    submitAction: "निकालें",
+    sectionTitle: "आप क्या निकाल रहे हैं?",
+    slicesTitle: "इन लॉट से",
+    backToList: "सभी लॉट",
+    consumeAnother: "और निकालें",
+  },
+  fields: {
+    counterAccountId: "प्रति खाता",
+    counterAccountIdHint:
+      "इन्वेंटरी के सामने दर्ज होने वाला खाता। खाली छोड़ें तो बेचे गए माल की लागत वाला डिफ़ॉल्ट खाता लगेगा।",
+    valuation: "लेजर एंट्री",
+    valuationPosted: "दर्ज",
+    valuationJournalEntryId: "जर्नल एंट्री",
+    valuationReason: "दर्ज नहीं हुआ क्योंकि",
+    id: "लॉट ID",
+    companyId: "कंपनी",
+    warehouseId: "वेयरहाउस",
+    warehouseName: "वेयरहाउस",
+    productId: "उत्पाद",
+    productName: "उत्पाद",
+    productSku: "SKU",
+    binId: "बिन",
+    binCode: "बिन",
+    trackingType: "पहचान का तरीका",
+    lotNumber: "बैच नंबर",
+    serialNumber: "सीरियल नंबर",
+    receivedAt: "आने की तारीख",
+    expiresAt: "एक्सपायरी तारीख",
+    initialQty: "आया माल",
+    remainingQty: "बचा स्टॉक",
+    quantity: "मात्रा",
+    unitCostCents: "इकाई लागत (सेंट्स)",
+    unitCost: "इकाई लागत",
+    totalCostCents: "कुल लागत (सेंट्स)",
+    totalValue: "कीमत",
+    weightedUnitCostCents: "भारित इकाई COGS (सेंट्स)",
+    currency: "मुद्रा",
+    sourceReference: "दस्तावेज़",
+    movementReference: "संदर्भ",
+    idempotencyKey: "आइडेंपोटेंसी कुंजी",
+    issuedAt: "जारी समय",
+    includeExpired: "एक्सपायर्ड लॉट भी इस्तेमाल करें",
+    notes: "नोट्स",
+    status: "स्थिति",
+    expiryStatus: "समाप्ति",
+    daysUntilExpiry: "समाप्ति तक दिन",
+    expiringWithinDays: "समाप्त होने के दिन",
+    asOfDate: "तिथि तक",
+    movementId: "मूवमेंट ID",
+    quantityOnHand: "उपलब्ध मात्रा",
+    idempotentReplay: "आइडेंपोटेंट रीप्ले",
+    lots: "बैच",
+    slices: "इस्तेमाल हुए बैच",
+    total: "कुल",
+    createdAt: "बनाने का समय",
+    search: "खोजें",
+  },
+  placeholders: {
+    lotNumber: "जैसे LOT-2026-001",
+    serialNumber: "केवल एक नंबर वाली इकाई के लिए",
+    expiresAt: "YYYY-MM-DD",
+    sourceReference: "जैसे PO-2026-0142",
+    movementReference: "जैसे SO-2026-0388",
+    idempotencyKey: "डुप्लिकेट FIFO खपत रोकने हेतु अद्वितीय कुंजी",
+    notes: "वैकल्पिक वेयरहाउस नोट",
+  },
+  errors: {
+    missingRate:
+      "इस तारीख के लिए लॉट की मुद्रा की विनिमय दर नहीं है। दर जोड़कर फिर कोशिश करें।",
+    unauthorized: {
+      title: "साइन इन आवश्यक है",
+      description: "इन्वेंटरी लॉट एक्सेस करने के लिए साइन इन करें।",
+    },
+    validation: {
+      title: "अमान्य लॉट पैरामीटर",
+      description: "मात्रा, सीरियल नंबर आवश्यकताएँ, लागत और तिथियाँ जाँचें।",
+    },
+    forbidden: {
+      title: "एक्सेस अस्वीकृत",
+      description: "आपको इस कंपनी के लॉट प्रबंधित करने की अनुमति नहीं है।",
+    },
+    notFound: {
+      title: "नहीं मिला",
+      description: "अनुरोधित वेयरहाउस, उत्पाद, बिन या लॉट नहीं मिला।",
+    },
+    conflict: {
+      title: "यह नहीं हो सकता",
+      description: "स्टॉक काफ़ी नहीं है या सीरियल नंबर पहले से इस्तेमाल में है।",
+    },
+    server: {
+      title: "सर्वर त्रुटि",
+      description: "अभी इन्वेंटरी लॉट संचालन प्रोसेस नहीं किया जा सका।",
+    },
+    unknown: {
+      title: "अप्रत्याशित त्रुटि",
+      description: "लॉट प्रोसेस करते समय एक अप्रत्याशित त्रुटि हुई।",
+    },
+    network: {
+      title: "नेटवर्क त्रुटि",
+      description: "लॉट प्रोसेस करते समय कनेक्शन बाधित हो गया।",
+    },
+    unsavedChanges: {
+      title: "सहेजे न गए बदलाव",
+      description: "इस फ़ॉर्म में आपके बदलाव सहेजे नहीं गए हैं।",
+    },
+    serialRequiresOne:
+      "सीरियल आइटम की मात्रा ठीक 1 और सीरियल नंबर गैर-रिक्त होना चाहिए।",
+    duplicateSerial: "यह सीरियल नंबर इस कंपनी में चुने गए उत्पाद के लिए पहले से पंजीकृत है।",
+    invalidBin: "चुना गया बिन चुने हुए वेयरहाउस से संबंधित नहीं है।",
+    invalidDate: "एक मान्य कैलेंडर तिथि (YYYY-MM-DD) दर्ज करें।",
+    insufficientFifoStock:
+      "वेयरहाउस में यह प्रोडक्ट इतना नहीं है। कम मात्रा डालें या पहले माल स्टॉक में लें।",
+    mixedCurrency:
+      "ये बैच अलग-अलग मुद्राओं में खरीदे गए थे। कम मात्रा निकालें ताकि एक ही मुद्रा रहे।",
+  },
+};

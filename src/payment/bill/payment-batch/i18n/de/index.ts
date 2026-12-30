@@ -1,0 +1,438 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    payment: "zahlung",
+    bill: "rechnung",
+    ap: "kreditorenbuchhaltung",
+    paymentBatch: "zahlungsstapel",
+    sepa: "sepa",
+  },
+  disclaimer:
+    "Lade die Datei im Onlinebanking hoch. Prüfe dort die IBANs und Beträge, bevor du bestätigst.",
+  enums: {
+    batchStatus: {
+      DRAFT: "Entwurf",
+      PENDING_APPROVAL: "Wartet auf Freigabe",
+      APPROVED: "Freigegeben",
+      EXPORTED: "Exportiert",
+      CANCELLED: "Storniert",
+    },
+    approvalAction: {
+      approve: "Freigeben",
+      reject: "Ablehnen",
+      cancel: "Zahlungslauf abbrechen",
+    },
+    exportFormat: {
+      sepa_pain001: "SEPA pain.001.001.03 XML",
+      csv: "CSV-Zahlungsübersicht",
+      json: "JSON-Zahlungsübersicht",
+    },
+  },
+  errors: {
+    supplierIbanReviewRequired:
+      "Für die Rechnung {{billNumber}} hat sich die Bankverbindung geändert. Prüfe die Lieferanten-IBAN in den Prüfungen vor der Freigabe.",
+    validation: {
+      title: "Validierungsfehler",
+      description:
+        "Prüfe die Angaben zum Zahlungslauf und versuch es noch einmal.",
+    },
+    unauthorized: {
+      title: "Nicht angemeldet",
+      description: "Melde dich an, um Zahlungsläufe zu verwalten.",
+    },
+    forbidden: {
+      title: "Zugriff verweigert",
+      description:
+        "Du hast keine Berechtigung für diese Aktion am Zahlungslauf.",
+    },
+    notFound: {
+      title: "Nicht gefunden",
+      description: "Zahlungsstapel oder Rechnung wurde nicht gefunden.",
+    },
+    conflict: {
+      title: "Konflikt",
+      description: "Der Status des Zahlungsstapels verhindert diese Aktion.",
+    },
+    server: {
+      title: "Serverfehler",
+      description:
+        "Der Zahlungsstapel konnte nicht verarbeitet werden. Bitte erneut versuchen.",
+    },
+    unknown: {
+      title: "Unbekannter Fehler",
+      description: "Ein unerwarteter Fehler ist aufgetreten.",
+    },
+    network: {
+      title: "Netzwerkfehler",
+      description: "Prüfe deine Verbindung und versuch es noch einmal.",
+    },
+    unsavedChanges: {
+      title: "Ungespeicherte Änderungen",
+      description: "Du hast deine Änderungen noch nicht gespeichert.",
+    },
+    emptyItems: "Wähle mindestens eine Rechnung.",
+    duplicateBillInRequest:
+      "Rechnung {{billId}} ist in diesem Stapel mehrfach aufgeführt.",
+    billNotFound:
+      "Rechnung {{billId}} wurde in diesem Unternehmen nicht gefunden.",
+    billNotApproved:
+      "Rechnung {{billNumber}} hat den Status {{status}} und muss vor der Aufnahme in einen Zahlungsstapel freigegeben sein.",
+    mixedCurrencies:
+      "Bezahle Rechnungen in {{first}} und {{other}} in getrennten Zahlungsläufen.",
+    billZeroOpenAmount:
+      "Rechnung {{billNumber}} ist schon vollständig bezahlt.",
+    amountExceedsOpen:
+      "Der angeforderte Betrag {{requested}} für Rechnung {{billNumber}} übersteigt den offenen Betrag von {{open}}.",
+    billInActiveBatch:
+      "Rechnung {{billNumber}} ist schon im Zahlungslauf {{batchNumber}}.",
+    missingDebtorIban:
+      "Das Konto für die Zahlung fehlt. Gib deine IBAN hier ein oder hinterlege sie in den Zahlungseinstellungen.",
+    invalidDebtorIban:
+      "Deine IBAN {{iban}} ist ungültig. Prüfe sie auf Tippfehler.",
+    invalidDebtorBic: "Auftraggeber-BIC {{bic}} ist ungültig.",
+    missingCreditorIban:
+      "Gib für Rechnung {{billNumber}} die IBAN des Lieferanten ein.",
+    invalidCreditorIban:
+      "Die IBAN {{iban}} des Lieferanten auf Rechnung {{billNumber}} ist ungültig. Prüfe sie auf Tippfehler.",
+    invalidCreditorBic:
+      "Empfänger-BIC {{bic}} für Rechnung {{billNumber}} ist ungültig.",
+    selfApprovalForbidden:
+      "Du hast diesen Zahlungslauf erstellt. Jemand anderes im Unternehmen muss ihn freigeben.",
+    staleRevision:
+      "Jemand hat diesen Zahlungslauf geändert (Version {{expected}}, jetzt {{current}}). Lade die Seite neu.",
+    invalidStatusTransition:
+      "Aktion {{action}} ist im Stapelstatus {{status}} nicht zulässig.",
+    billChangedSincePrep:
+      "Rechnung {{billNumber}} ist nicht mehr zahlbar (Status {{status}}, offener Betrag {{open}}, Stapelbetrag {{amount}}).",
+    exportRequiresApproved:
+      "Der Zahlungsstapel muss vor dem Export freigegeben sein (aktueller Status: {{status}}).",
+    sepaRequiresEur:
+      "Die Bankdatei (SEPA) gibt es nur für Euro. Wähle für {{currency}} CSV oder JSON.",
+    invalidExecutionDate: "Wähle den Tag, an dem die Bank überweisen soll.",
+  },
+  list: {
+    title: "Zahlungsläufe",
+    titleShort: "Zahlungsläufe",
+    description:
+      "Mehrere Lieferantenrechnungen mit einer Bankdatei bezahlen. Vorher gibt eine zweite Person sie frei.",
+    success: {
+      title: "Zahlungsstapel geladen",
+      description: "Zahlungsstapel erfolgreich abgerufen.",
+    },
+    fields: {
+      companyId: {
+        label: "Unternehmen",
+        description: "Zahlungsstapel nach Unternehmen filtern",
+      },
+      status: {
+        label: "Status",
+        description: "Zahlungsstapel nach Freigabestatus filtern",
+        placeholder: "Alle Status",
+      },
+      currency: {
+        label: "Währung",
+        description: "Nach 3-stelligem ISO-Währungscode filtern",
+        placeholder: "Alle Währungen",
+      },
+      page: {
+        label: "Seite",
+        description: "Seitennummer",
+      },
+      pageSize: {
+        label: "Seitengröße",
+        description: "Anzahl der Stapel pro Seite",
+      },
+    },
+    response: {
+      totalCount: "Gesamtanzahl Stapel",
+      batches: "Zahlungsstapel",
+      batchNumber: "Zahlungslauf",
+      status: "Status",
+      currency: "Währung",
+      controlSum: "Gesamt",
+      itemCount: "Rechnungen",
+      requestedExecutionDate: "Zahlung am",
+      debtorIban: "Von Konto",
+      revision: "Revision",
+      createdAt: "Erstellt",
+    },
+    widget: {
+      prepareBatch: "Neuer Zahlungslauf",
+      emptyTitle: "Noch keine Zahlungsläufe",
+      emptyMessage:
+        "Wähle freigegebene Rechnungen aus und erstelle eine Datei für deine Bank.",
+      itemsCount: "{{count}} Rechnungen",
+      executionDate: "Zahlung am {{date}}",
+    },
+  },
+  create: {
+    title: "Neuer Zahlungslauf",
+    titleShort: "Neuer Zahlungslauf",
+    description:
+      "Wähle die Rechnungen, die du zusammen bezahlen willst. Eine zweite Person gibt den Zahlungslauf frei. Danach kannst du die Bankdatei herunterladen.",
+    success: {
+      title: "Zahlungslauf gespeichert",
+      description:
+        "Noch ist nichts bezahlt. Als Nächstes gibt eine zweite Person den Lauf frei.",
+    },
+    fields: {
+      companyId: {
+        label: "Unternehmen",
+        description:
+          "Unternehmen, das die ausgewählten Lieferantenrechnungen bezahlt",
+      },
+      requestedExecutionDate: {
+        label: "Bezahlen am",
+        description: "An diesem Tag soll die Bank überweisen.",
+        placeholder: "2026-12-10",
+      },
+      debtorName: {
+        label: "Kontoinhaber",
+        description: "Kontoinhaber (Standard: Bankprofil des Unternehmens)",
+        placeholder: "Aus deinen Unternehmensdaten",
+      },
+      debtorIban: {
+        label: "Deine IBAN",
+        description: "Zahlendes Bankkonto (Mod-97-geprüft)",
+        placeholder: "Aus deinen Unternehmensdaten",
+      },
+      debtorBic: {
+        label: "Dein BIC",
+        description: "Optionaler SWIFT/BIC-Code der zahlenden Bank",
+        placeholder: "Aus deinen Unternehmensdaten",
+      },
+      billIds: {
+        label: "Freigegebene Rechnungs-IDs",
+        description:
+          "Optionale Liste freigegebener Rechnungs-IDs mit gespeicherten Bankdaten",
+      },
+      items: {
+        label: "Zahlungsanweisungen",
+        description:
+          "Freigegebene Lieferantenrechnungen mit Empfänger-IBAN, optionaler BIC, Betrag und Verwendungszweck",
+      },
+      idempotencyKey: {
+        label: "Idempotenzschlüssel",
+        description:
+          "Optionaler eindeutiger Schlüssel für sichere Wiederholungen",
+        placeholder: "batch-2026-12-run-1",
+      },
+      saveAsDraft: {
+        label: "Als Entwurf speichern",
+        description:
+          "Vorerst nur für dich. Es geht keine Freigabeanfrage raus.",
+      },
+      dryRun: {
+        label: "Nur prüfen, nicht speichern",
+        description: "Zeigt, ob alle Rechnungen und Kontonummern stimmen.",
+      },
+    },
+    response: {
+      id: "Stapel-ID",
+      batchNumber: "Stapelnummer",
+      status: "Status",
+      currency: "Währung",
+      itemCount: "Positionen",
+      controlSum: "Kontrollsumme",
+      revision: "Revision",
+      dryRun: "Testlauf",
+      idempotentReplay: "Bestehender Stapel zurückgegeben",
+    },
+    widget: {
+      back: "Zurück",
+      debtorSection: "Von einem anderen Konto bezahlen",
+      billsSection: "Welche Rechnungen willst du bezahlen?",
+      selectCompanyFirst:
+        "Wähle ein Unternehmen, um seine freigegebenen Rechnungen zu sehen.",
+      noApprovedBills:
+        "Es gibt keine freigegebenen Rechnungen. Gib zuerst eine Lieferantenrechnung frei.",
+      selectBill: "Aufnehmen",
+      creditorIban: "IBAN des Lieferanten",
+      creditorBic: "BIC des Lieferanten",
+      remittanceInfo: "Verwendungszweck",
+      amount: "Zahlbetrag",
+      summaryTitle: "Summe",
+      selectedCount: "Rechnungen",
+      controlSum: "Zu zahlen",
+      currencyLabel: "Stapelwährung",
+      submitButton: "Zahlungslauf erstellen",
+      dryRunTitle: "Alles in Ordnung",
+      dryRunMessage:
+        "{{count}} Rechnungen, zusammen {{total}}. Die Auswahl ist noch ungespeichert. Erstelle unten den Zahlungslauf.",
+      idempotentReplay:
+        "Bestehender Stapel für diesen Idempotenzschlüssel zurückgegeben.",
+      viewBatch: "Zahlungslauf öffnen",
+      prepareAnother: "Weiteren Stapel vorbereiten",
+      billTotalLabel: "Rechnungssumme: {{amount}}",
+      noGlMutationNotice:
+        "Die Vorbereitung eines Zahlungsstapels verändert weder Kreditorensalden noch Hauptbuchbuchungen.",
+      savedAccount: "Beim Lieferanten hinterlegt",
+    },
+  },
+  get: {
+    title: "Zahlungslauf",
+    titleShort: "Zahlungslauf",
+    description:
+      "Welche Rechnungen zusammen bezahlt werden, von welchem Konto und wer freigegeben hat.",
+    success: {
+      title: "Zahlungslauf geladen",
+      description: "Zahlungslauf geladen",
+    },
+    fields: {
+      batchId: {
+        label: "Zahlungslauf",
+        description: "Der Zahlungslauf, um den es geht.",
+      },
+    },
+    response: {
+      id: "Stapel-ID",
+      batchNumber: "Stapelnummer",
+      status: "Status",
+      currency: "Währung",
+      debtorName: "Auftraggebername",
+      debtorIban: "Auftraggeber-IBAN",
+      debtorBic: "Auftraggeber-BIC",
+      requestedExecutionDate: "Ausführungsdatum",
+      itemCount: "Positionen",
+      controlSum: "Kontrollsumme",
+      revision: "Revision",
+      exportSha256: "Export-SHA-256",
+    },
+    widget: {
+      back: "Zurück",
+      submit: "Anzeigen",
+      reviewAndApprove: "Prüfen und freigeben",
+      exportFile: "Bankdatei holen",
+      selfApprovalNoticeTitle: "Jemand anderes muss freigeben",
+      selfApprovalNoticeBody:
+        "Du hast diesen Zahlungslauf erstellt. Ein anderer Inhaber oder Admin des Unternehmens prüft ihn. Danach bekommst du die Datei für die Bank.",
+      metricTotal: "Summe",
+      metricExecutionDate: "Zahlen am",
+      metricRevision: "Version",
+      detailsSection: "Zahlung",
+      debtorName: "Kontoinhaber",
+      debtorIban: "Bezahlt von",
+      debtorBic: "BIC",
+      preparedBy: "Erstellt von",
+      approvedBy: "Freigegeben von",
+      approvalNote: "Notiz",
+      exportedBy: "Bankdatei erstellt von",
+      exportSha256: "Prüfsumme der Datei",
+      itemsSection: "Rechnungen in diesem Lauf",
+      supplier: "Lieferant",
+      billNumber: "Rechnung",
+      creditorIban: "Konto des Lieferanten",
+      creditorBic: "Empfänger-BIC",
+      remittanceInfo: "Verwendungszweck",
+      endToEndId: "End-to-End-ID",
+      amount: "Betrag",
+      openAtPrep: "Offen bei Vorbereitung",
+    },
+  },
+  approve: {
+    title: "Zahlungslauf freigeben oder ablehnen",
+    titleShort: "Freigeben",
+    description:
+      "Freigeben muss jemand anderes als die Person, die den Lauf erstellt hat.",
+    success: {
+      title: "Entscheidung gespeichert",
+      description: "Entscheidung gespeichert",
+    },
+    fields: {
+      batchId: {
+        label: "Zahlungslauf",
+        description: "Der Zahlungslauf, um den es geht.",
+      },
+      action: {
+        label: "Entscheidung",
+        description:
+          "Nach Ablehnen oder Stornieren sind die Rechnungen wieder frei für einen anderen Lauf.",
+      },
+      expectedRevision: {
+        label: "Version",
+        description:
+          "Die Version, die du geprüft hast. Wurde der Zahlungslauf seitdem geändert, wird er nicht freigegeben.",
+      },
+      note: {
+        label: "Notiz",
+        description: "Optional. Bleibt beim Zahlungslauf gespeichert.",
+        placeholder: "Lieferanten-IBANs und Rechnungsbeträge geprüft",
+      },
+    },
+    response: {
+      id: "Stapel-ID",
+      batchNumber: "Stapelnummer",
+      status: "Status",
+      revision: "Revision",
+      approvedByUserId: "Freigegeben von",
+      approvedAt: "Freigegeben am",
+      approvalNote: "Prüfnotiz",
+    },
+    widget: {
+      back: "Zurück",
+      submitApprove: "Freigeben",
+      submitReject: "Ablehnen",
+      submitCancel: "Zahlungslauf abbrechen",
+      makerCheckerNotice:
+        "Vor der Freigabe wird nochmals geprüft, ob jede Rechnung offen und freigegeben ist.",
+      selfApprovalBlocked:
+        "Du hast diesen Zahlungslauf erstellt. Jemand anderes im Unternehmen muss ihn freigeben.",
+      batchSummary: "{{batchNumber}} · {{count}} Rechnungen · {{total}}",
+      viewBatch: "Zurück zum Zahlungslauf",
+      exportNow: "Bankdatei holen",
+    },
+  },
+  export: {
+    title: "Bankdatei holen",
+    titleShort: "Bankdatei holen",
+    description:
+      "Lade die Datei herunter, um sie im Onlinebanking hochzuladen.",
+    success: {
+      title: "Die Datei ist fertig",
+      description:
+        "Lade die Datei im Onlinebanking hoch. Prüfe dort die IBANs und Beträge, bevor du bestätigst.",
+    },
+    fields: {
+      batchId: {
+        label: "Zahlungslauf",
+        description: "Der Zahlungslauf, um den es geht.",
+      },
+      format: {
+        label: "Dateityp",
+        description:
+          "Für Euro-Zahlungen nehmen Banken SEPA-XML an. CSV und JSON gehen für jede Währung.",
+      },
+    },
+    response: {
+      batchId: "Stapel-ID",
+      batchNumber: "Stapelnummer",
+      status: "Status",
+      format: "Format",
+      fileName: "Dateiname",
+      mimeType: "MIME-Typ",
+      currency: "Währung",
+      itemCount: "Rechnungen",
+      controlSum: "Summe",
+      sha256: "SHA-256-Prüfsumme",
+      content: "Dateiinhalt",
+      disclaimer: "Hinweis zum Bank-Upload",
+      exportedAt: "Exportiert am",
+    },
+    widget: {
+      back: "Zurück",
+      generateButton: "Datei erstellen",
+      downloadButton: "{{fileName}} herunterladen",
+      copyButton: "Dateiinhalt kopieren",
+      copiedButton: "Kopiert",
+      copyFailedButton: "Kopieren fehlgeschlagen",
+      previewButton: "Inhalt der Datei anzeigen",
+      sha256Label: "Prüfsumme der Datei",
+      fileNameLabel: "Dateiname",
+      formatLabel: "Format",
+      disclaimerTitle: "Noch ist nichts bezahlt",
+      nonEurNotice: "SEPA-XML geht nur für Zahlungsläufe in Euro.",
+      viewBatch: "Zurück zum Zahlungslauf",
+    },
+  },
+};

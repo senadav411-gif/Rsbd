@@ -1,0 +1,489 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  category: "Ventas",
+  tags: {
+    sales: "Ventas",
+    order: "Pedido de venta",
+    delivery: "Entrega",
+    invoice: "Factura",
+  },
+  enums: {
+    orderStatus: {
+      draft: "Borrador",
+      confirmed: "Confirmado",
+      partiallyDelivered: "Entregado en parte",
+      delivered: "Entregado",
+      cancelled: "Cancelado",
+    },
+    invoiceStatus: {
+      nothing: "Nada que facturar",
+      toInvoice: "Por facturar",
+      partiallyInvoiced: "Facturado en parte",
+      invoiced: "Facturado por completo",
+    },
+    invoiceKind: {
+      regular: "Factura",
+      downPayment: "Factura de anticipo",
+    },
+    invoiceMode: {
+      delivered: "Cantidades entregadas",
+      downPayment: "Anticipo",
+      lines: "Cantidades elegidas",
+    },
+  },
+  errors: {
+    validation: {
+      title: "Revisa el pedido",
+      description: "Faltan algunos datos o están fuera de rango.",
+    },
+    unauthorized: {
+      title: "Inicio de sesión necesario",
+      description: "Inicia sesión para gestionar tus pedidos de venta.",
+    },
+    forbidden: {
+      title: "Sin acceso",
+      description: "Tu rol en esta empresa no te permite hacerlo.",
+    },
+    notFound: {
+      title: "Pedido no encontrado",
+      description: "El pedido no existe o pertenece a otra empresa.",
+    },
+    conflict: {
+      title: "No es posible en este estado",
+      description:
+        "El pedido ha cambiado. Vuelve a cargarlo e inténtalo otra vez.",
+    },
+    server: {
+      title: "Error del servidor",
+      description: "No se pudo guardar el pedido. Inténtalo otra vez.",
+    },
+    unknown: {
+      title: "Error inesperado",
+      description: "Algo ha fallado. Inténtalo otra vez.",
+    },
+    network: {
+      title: "Sin conexión",
+      description: "Comprueba tu conexión e inténtalo otra vez.",
+    },
+    unsavedChanges: {
+      title: "Cambios sin guardar",
+      description: "Guarda o descarta primero tus cambios.",
+    },
+    invalidReference:
+      "El cliente, la dirección de entrega, el almacén o el artículo no pertenecen a esta empresa.",
+    invalidLine:
+      "Cada línea necesita una descripción, una cantidad mayor que 0, un precio de 0 o más, un descuento de 0 a 100 % y un tipo de IVA de 0 a 100 %.",
+    invalidCurrency: "Esta moneda no se admite en facturas.",
+    notDraft: "Solo se pueden editar pedidos en borrador.",
+    notOpen:
+      "Confirma primero el pedido. Un pedido cancelado no se puede entregar ni facturar.",
+    noLines: "Añade al menos una línea antes de confirmar el pedido.",
+    cancelBlocked:
+      "Ya se ha entregado o facturado mercancía. Ya no se puede cancelar.",
+    overDelivery:
+      "Puedes entregar como máximo la cantidad pendiente de la línea.",
+    noWarehouse: "Elige el almacén del que vas a sacar la mercancía.",
+    insufficientStock:
+      "No hay stock suficiente en el almacén para esta entrega.",
+    noCogsAccounts:
+      "Configura una cuenta de costo de ventas y otra de inventario antes de entregar productos con control de existencias.",
+    posting:
+      "No se pudo contabilizar el costo de ventas. Comprueba que el periodo contable esté abierto.",
+    nothingToInvoice: "En este pedido todavía no hay nada que facturar.",
+    overInvoice:
+      "Puedes facturar como máximo la cantidad pendiente de la línea.",
+    downPaymentInvalid:
+      "Para el anticipo, elige una de estas opciones: un porcentaje superior a 0 o un importe fijo superior a 0.",
+    downPaymentTooLarge:
+      "Los anticipos superarían el importe pendiente del pedido.",
+    finalNotPositive:
+      "Si descuentas los anticipos, la factura queda en 0 o menos. Factura una cantidad mayor.",
+    deliveryReplay: "Este ID de entrega ya se usó con otras cantidades.",
+  },
+  fields: {
+    companyId: {
+      label: "Empresa",
+      description: "La empresa que vende.",
+      placeholder: "Elige la empresa",
+    },
+    orderId: {
+      label: "Pedido de venta",
+      description: "El pedido que quieres gestionar.",
+    },
+    partnerId: {
+      label: "Cliente",
+      description: "Elige un cliente de tus contactos.",
+      placeholder: "Elige el cliente",
+    },
+    deliveryPartnerId: {
+      label: "Dirección de entrega",
+      description:
+        "Elige otra dirección de entrega del cliente. Si dejas el campo en blanco, se usa la dirección del cliente.",
+      placeholder: "La del cliente",
+    },
+    warehouseId: {
+      label: "Sale de",
+      description:
+        "El almacén del que salen los productos con control de existencias.",
+      placeholder: "Elige el almacén",
+    },
+    currency: {
+      label: "Moneda",
+      description:
+        "Elige la moneda de los precios y las facturas. Si dejas el campo en blanco, se usa la moneda de la empresa.",
+      placeholder: "Moneda de la empresa",
+    },
+    commitmentDate: {
+      label: "Fecha de entrega",
+      description: "La fecha comprometida con el cliente.",
+      placeholder: "Elige una fecha",
+    },
+    customerReference: {
+      label: "Referencia del cliente",
+      description: "El número de pedido del cliente aparece en las facturas.",
+      placeholder: "p. ej. Pedido 4711",
+    },
+    paymentTermsDays: {
+      label: "Plazo de pago (días)",
+      description:
+        "Indica en cuántos días vencen las facturas. Si dejas el campo en blanco, se aplica el plazo del cliente.",
+      placeholder: "p. ej. 30",
+    },
+    notes: {
+      label: "Notas",
+      description: "Notas internas del pedido.",
+      placeholder: "Opcional",
+    },
+    lines: {
+      replaceDescription:
+        "La nueva lista completa de líneas. Omítela para conservar las guardadas.",
+      label: "Líneas",
+      description:
+        "Artículos o servicios con cantidad, precio, descuento y tipo de IVA.",
+    },
+    lineId: {
+      label: "Línea",
+      description: "La línea del pedido.",
+    },
+    productId: {
+      label: "Artículo",
+      description:
+        "Artículo del catálogo. Los artículos físicos salen del almacén.",
+      placeholder: "Línea de texto libre",
+    },
+    description: {
+      label: "Descripción",
+      description: "Texto que aparece en el pedido y en la factura.",
+      placeholder: "p. ej. Mesa de roble 180 cm",
+    },
+    quantity: {
+      label: "Cantidad",
+      description: "Unidades pedidas.",
+      placeholder: "1",
+    },
+    unitPrice: {
+      label: "Precio unitario",
+      description:
+        "Precio neto por unidad antes del descuento. Después de elegir un producto, deja el campo en blanco para aplicar la tarifa del cliente.",
+      placeholder: "0.00",
+    },
+    discountPercent: {
+      label: "Descuento %",
+      description: "Descuento de línea en porcentaje, aplicado antes del IVA.",
+      placeholder: "0",
+    },
+    taxRate: {
+      label: "Tipo de IVA",
+      description: "Tipo de IVA en decimal, p. ej. 0.21 para el 21 %.",
+      placeholder: "0.21",
+    },
+    status: {
+      label: "Estado",
+      description: "Estado de entrega del pedido.",
+      placeholder: "Todos los estados",
+    },
+    invoiceStatus: {
+      label: "Facturación",
+      description: "Qué parte del pedido está facturada.",
+      placeholder: "Todos",
+    },
+    search: {
+      label: "Buscar",
+      description: "Número de pedido, cliente o referencia del cliente.",
+      placeholder: "Buscar pedidos",
+    },
+    page: { label: "Página", description: "Número de página." },
+    pageSize: { label: "Por página", description: "Pedidos por página." },
+    deliveryId: {
+      label: "ID de entrega",
+      description:
+        "Reutiliza el mismo ID para volver a enviar la entrega sin duplicarla.",
+    },
+    deliveryLines: {
+      label: "Cantidades a enviar",
+      description: "Línea del pedido y cantidad que se envía ahora.",
+    },
+    mode: {
+      label: "Qué facturar",
+      description: "Cantidades entregadas, un anticipo o cantidades elegidas.",
+    },
+    downPaymentPercent: {
+      label: "Anticipo %",
+      description: "Porcentaje del importe neto del pedido.",
+      placeholder: "p. ej. 30",
+    },
+    downPaymentAmount: {
+      label: "Importe del anticipo",
+      description:
+        "Importe neto fijo antes de impuestos, repartido según los tipos de IVA del pedido.",
+      placeholder: "p. ej. 500",
+    },
+    invoiceLines: {
+      label: "Cantidades a facturar",
+      description: "Línea del pedido y cantidad que se factura ahora.",
+    },
+    dueDate: {
+      label: "Fecha de vencimiento",
+      description:
+        "Deja el campo en blanco para aplicar el plazo de pago del pedido.",
+      placeholder: "Elige una fecha",
+    },
+  },
+  response: {
+    id: "ID del pedido",
+    orderNumber: "Pedido",
+    partnerName: "Cliente",
+    status: "Estado",
+    invoiceStatus: "Facturación",
+    orderDate: "Fecha del pedido",
+    commitmentDate: "Fecha de entrega",
+    currency: "Moneda",
+    subtotal: "Base imponible",
+    taxAmount: "IVA",
+    total: "Total",
+    createdAt: "Creado",
+    customerReference: "Referencia del cliente",
+    warehouseName: "Sale de",
+    deliveryPartnerName: "Dirección de entrega",
+    paymentTermsDays: "Plazo de pago (días)",
+    estimateId: "Presupuesto",
+    lines: "Líneas",
+    deliveries: "Entregas",
+    invoices: "Facturas",
+    deliveryNumber: "Albarán",
+    deliveryId: "ID de entrega",
+    journalEntryId: "Asiento contable",
+    totalCogs: "Coste de las mercancías vendidas",
+    invoiceId: "ID de factura",
+    invoiceAmount: "Total de la factura",
+    invoiceKind: "Tipo",
+    lineCount: "Líneas",
+    canWrite: "Puede editar",
+    canInvoice: "Puede facturar",
+  },
+  orderCreate: {
+    title: "Nuevo pedido",
+    titleShort: "Nuevo pedido",
+    description:
+      "Indica qué pidió el cliente e incluye los precios, los descuentos y el IVA. El pedido queda en borrador hasta que lo confirmes.",
+    success: {
+      title: "Pedido creado",
+      description: "El borrador del pedido está guardado.",
+    },
+    widget: {
+      more: "Más datos",
+      addLine: "Añadir línea",
+      removeLine: "Quitar",
+      submit: "Crear pedido",
+      openOrder: "Abrir pedido",
+      back: "Volver",
+      lineTotal: "Neto de la línea",
+    },
+  },
+  orderList: {
+    title: "Pedidos de venta",
+    titleShort: "Pedidos",
+    description:
+      "Consulta los pedidos de venta por cliente, estado de entrega y estado de facturación.",
+    success: {
+      title: "Pedidos cargados",
+      description: "La lista de pedidos está al día.",
+    },
+    widget: {
+      newOrder: "Nuevo pedido",
+      empty: "Todavía no hay pedidos de venta.",
+      emptyFiltered: "Ningún pedido coincide con estos filtros.",
+      clearFilters: "Quitar filtros",
+      loading: "Cargando pedidos",
+      back: "Volver",
+      order: "pedido",
+      orders: "pedidos",
+      toInvoice: "Por facturar",
+      presetDrafts: "Borradores",
+      presetToDeliver: "Por entregar",
+      presetToInvoice: "Por facturar",
+      colOrder: "Pedido",
+      colDate: "Fecha",
+      colTotal: "Total",
+      colStatus: "Estado",
+      retry: "Reintentar",
+    },
+  },
+  orderGet: {
+    title: "Pedido de venta",
+    titleShort: "Pedido",
+    description: "Un pedido de venta con sus líneas, entregas y facturas.",
+    success: {
+      title: "Pedido cargado",
+      description: "El pedido está al día.",
+    },
+    widget: {
+      select: "Abrir pedido",
+      back: "Volver",
+      edit: "Editar",
+      addLine: "Añadir línea",
+      removeLine: "Quitar",
+      confirm: "Confirmar pedido",
+      cancel: "Cancelar pedido",
+      deliver: "Entregar",
+      invoice: "Crear factura",
+      tabLines: "Líneas",
+      tabDeliveries: "Entregas",
+      tabInvoices: "Facturas",
+      noLines: "Todavía no hay líneas. Añade el primer producto o servicio.",
+      noDeliveries: "Todavía no se ha entregado nada.",
+      noInvoices: "Todavía no hay facturas.",
+      colDescription: "Descripción",
+      colQuantity: "Cant.",
+      colPrice: "Precio unit.",
+      colDiscount: "Dto.",
+      colTax: "IVA",
+      colNet: "Neto",
+      colDelivered: "Entregado",
+      colInvoiced: "Facturado",
+      customer: "Cliente y entrega",
+      orderDetails: "Pedido",
+      deliveryDetails: "Entrega",
+      fromQuote: "Desde presupuesto",
+      openInvoice: "Abrir factura",
+      printDeliveryNote: "Imprimir albarán",
+      deliveryNote: "Albarán",
+      deliveredOn: "Entregado el",
+      cogs: "Coste contabilizado",
+      shipTo: "Entregar en",
+      signature: "Recibido por (nombre, firma, fecha)",
+      noValue: "-",
+    },
+  },
+  orderUpdate: {
+    title: "Editar pedido de venta",
+    titleShort: "Editar pedido",
+    description:
+      "Cambia el cliente, las fechas, las condiciones o las notas de un pedido en borrador.",
+    success: {
+      title: "Pedido guardado",
+      description: "Tus cambios se guardaron.",
+    },
+    widget: {
+      submit: "Guardar cambios",
+      back: "Volver al pedido",
+      blocked: "Solo se pueden editar pedidos en borrador.",
+    },
+  },
+  orderLineAdd: {
+    title: "Añadir línea al pedido",
+    titleShort: "Añadir línea",
+    description: "Añade un producto o servicio a un pedido en borrador.",
+    success: {
+      title: "Línea añadida",
+      description: "Los totales del pedido se han actualizado.",
+    },
+    widget: {
+      submit: "Añadir línea",
+      back: "Volver al pedido",
+    },
+  },
+  orderLineRemove: {
+    title: "Quitar línea del pedido",
+    titleShort: "Quitar línea",
+    description: "Quita una línea de un pedido en borrador.",
+    success: {
+      title: "Línea quitada",
+      description: "Los totales del pedido se han actualizado.",
+    },
+    widget: {
+      consequence: "La línea se elimina y los totales se recalculan.",
+      submit: "Quitar línea",
+    },
+  },
+  orderConfirm: {
+    title: "Confirmar pedido",
+    titleShort: "Confirmar",
+    description:
+      "Confirma un pedido en borrador. Las líneas quedan bloqueadas y ya puedes entregar y facturar el pedido.",
+    success: {
+      title: "Pedido confirmado",
+      description: "Ya puedes entregarlo y facturarlo.",
+    },
+    widget: {
+      consequence:
+        "Las líneas y los precios quedan bloqueados. A partir de ahí puedes entregar y facturar.",
+      blocked:
+        "Solo se pueden confirmar pedidos en borrador con al menos una línea.",
+    },
+  },
+  orderCancel: {
+    title: "Cancelar pedido",
+    titleShort: "Cancelar",
+    description: "Cancela un pedido que aún no tiene entregas ni facturas.",
+    success: {
+      title: "Pedido cancelado",
+      description: "El pedido sigue en la lista como cancelado.",
+    },
+    widget: {
+      consequence:
+        "El pedido se cierra. No se entregó ni facturó nada, así que el stock y la contabilidad no cambian.",
+      blocked:
+        "Ya se ha entregado o facturado mercancía, por lo que el pedido no se puede cancelar.",
+    },
+  },
+  orderDeliver: {
+    title: "Entregar mercancía",
+    titleShort: "Entregar",
+    description:
+      "Entrega todas o parte de las cantidades pendientes. La mercancía sale del almacén y se contabiliza el costo de ventas.",
+    success: {
+      title: "Entrega registrada",
+      description:
+        "Ya se contabilizaron la salida de existencias y el costo de ventas.",
+    },
+    widget: {
+      open: "pendiente",
+      submit: "Registrar entrega",
+      nothingOpen: "Todo el pedido está entregado.",
+      consequence:
+        "Los productos con control de existencias salen del almacén a su costo medio. Ese importe se registra como costo de ventas.",
+    },
+  },
+  orderInvoice: {
+    title: "Facturar pedido",
+    titleShort: "Facturar",
+    description:
+      "Crea un borrador de factura para cantidades entregadas, un anticipo o las cantidades que elijas. Los anticipos se descuentan en la factura final.",
+    success: {
+      title: "Borrador de factura creado",
+      description: "Abre la factura para revisar y enviar el borrador.",
+    },
+    widget: {
+      submit: "Crear borrador de factura",
+      openInvoice: "Abrir factura",
+      open: "pendiente",
+      downPaymentDeduction: "Anticipo descontado",
+      downPaymentLine: "Anticipo",
+      downPaymentHint:
+        "Indica un porcentaje o un importe neto fijo. Se añade el IVA según los tipos del pedido.",
+      nothingOpen: "No hay nada que facturar.",
+    },
+  },
+};

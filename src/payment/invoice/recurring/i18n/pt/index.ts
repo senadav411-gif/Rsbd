@@ -1,0 +1,193 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    payment: "pagamento",
+    recurring: "recorrente",
+  },
+  checkout: {
+    title: "Criar link de pagamento do Stripe",
+    description:
+      "Prepare ou atualize um link do Stripe Checkout para esta fatura emitida.",
+    success: "Link de pagamento do Stripe pronto",
+    paymentUrl: "Link de pagamento",
+    sessionId: "Sessão de checkout",
+    amountCents: "Valor em aberto (centavos)",
+    reused: "Link existente reutilizado",
+    action: "Preparar link de pagamento",
+    openPay: "Pagar online",
+  },
+  enums: {
+    status: {
+      active: "Ativa",
+      paused: "Pausada",
+      ended: "Encerrada",
+    },
+  },
+  recurring: {
+    listTitle: "Faturas recorrentes",
+    listDescription:
+      "Faturas que se criam sozinhas todo mês, trimestre ou ano.",
+    listSuccess: "Faturas recorrentes carregadas",
+    createTitle: "Nova fatura recorrente",
+    createDescription:
+      "Diga uma vez quem paga o quê e com que frequência. Criamos a fatura em cada data.",
+    createSuccess: "Fatura recorrente salva",
+    open: "Abrir",
+    getTitle: "Fatura recorrente",
+    getDescription: "O que é cobrado, quando sai a próxima e quais já existem.",
+    getSuccess: "Fatura recorrente carregada",
+    updateTitle: "Editar fatura recorrente",
+    updateDescription:
+      "As mudanças valem a partir da próxima fatura. As que já existem não mudam.",
+    updateSuccess: "Alterações salvas",
+    save: "Salvar",
+    saving: "Salvando…",
+    edit: "Editar",
+    moreOptions: "Mais opções",
+    fewerOptions: "Menos opções",
+    toggleTitle: "Pausar ou retomar fatura recorrente",
+    toggleDescription:
+      "Durante a pausa, nenhuma fatura é criada. As datas que passam são puladas.",
+    toggleSuccess: "Salvo",
+    pauseAction: "Pausar",
+    resumeAction: "Retomar",
+    pauseQuestion: "Pausar esta fatura recorrente?",
+    pauseConsequence:
+      "Nenhuma fatura é criada até você retomar. As datas no meio são puladas.",
+    resumeQuestion: "Retomar esta fatura recorrente?",
+    resumeConsequence: "A próxima fatura será criada em {{date}}.",
+    nextOn: "Próxima fatura em {{date}}",
+    pausedNow: "Pausada. Nenhuma fatura é criada.",
+    endedNow: "Encerrada. A última data já passou.",
+    missing: "Falta a fatura de {{date}}",
+    missingHint: "Crie agora e veja o que está impedindo.",
+    noInvoices: "Ainda não há faturas",
+    noInvoicesHint: "Elas aparecem aqui quando chegar a primeira data.",
+    daysToPay: "{{days}} dias",
+    companyOff: "As faturas recorrentes estão desligadas nesta empresa",
+    companyOffHint:
+      "Nada é criado, nem para as ativas. Um administrador da empresa pode ligá-las nas configurações de pagamento.",
+    openSettings: "Configurações de pagamento",
+    runTitle: "Criar agora as faturas pendentes",
+    runDescription:
+      "Isso acontece sozinho toda manhã. Use quando não quiser esperar.",
+    runSuccess: "Pronto",
+    runDone: "Faturas criadas: {{count}}",
+    runFailed: "Não criadas: {{count}}",
+    runStart: "Veja o que está pendente",
+    runStartHint: "Ver não cria faturas nem envia nada.",
+    runNothing: "Nada pendente hoje",
+    runDue: "Criar pendentes",
+    previewRun: "Verificar de novo",
+    applyRun: "Criar estas faturas",
+    empty: "Ainda não há faturas recorrentes",
+    emptyHint:
+      "Para aluguel, mensalidades e assinaturas: configure uma vez e a fatura sai sempre.",
+    frequency: {
+      MONTHLY: "Mensal",
+      QUARTERLY: "Trimestral",
+      YEARLY: "Anual",
+    },
+    delivery: {
+      DRAFT: "Preparar um rascunho para mim",
+      ISSUE: "Emitir a fatura",
+      ISSUE_AND_EMAIL: "Emitir e enviar ao cliente por e-mail",
+    },
+    status: {
+      preview: "Pendente",
+      created: "Rascunho criado",
+      issued: "Emitida",
+      skipped_ended: "Encerrada",
+      failed: "Não criada",
+    },
+    cronName: "Executor de faturas recorrentes",
+    cronDescription:
+      "Emite automaticamente faturas recorrentes vencidas para empresas habilitadas.",
+  },
+  fields: {
+    companyId: "Empresa",
+    search: "Buscar cliente ou nome",
+    invoiceId: "Fatura",
+    invoices: "Faturas até agora",
+    scheduleId: "Fatura recorrente",
+    title: "Nome",
+    titleHint: "Só você vê. Se ficar vazio, usa o primeiro item.",
+    partnerId: "Cliente",
+    lineItems: "O que você cobra",
+    lineItemsHint:
+      "Preço sem IVA. IVA como fração: 0.19 é 19%. Sem preço, o produto usa o da lista.",
+    frequency: "Com que frequência",
+    nextRunDate: "Próxima fatura",
+    firstRunDate: "Primeira fatura",
+    nextRunDateHint: "Uma data a partir de hoje, como AAAA-MM-DD.",
+    endDate: "Termina em",
+    endDateHint: "Vazio: continua até você pausar.",
+    noEnd: "Sem fim",
+    delivery: "O que acontece na data",
+    dueDays: "Dias para pagar",
+    dueDaysHint: "Vazio: vale o combinado com o cliente.",
+    vatTreatment: "Tratamento do IVA",
+    currency: "Moeda",
+    notes: "Observação na fatura",
+    isEnabled: "Ativa",
+    isEnabledHint: "Desligado: é salva pausada.",
+    total: "Total",
+    status: "Status",
+    runDate: "Data",
+    dryRun: "Só verificar, não criar nada",
+    asOfDate: "Pendentes até (AAAA-MM-DD)",
+    companyEnabled: "Ligado na empresa",
+    processedCount: "Verificadas",
+    issuedCount: "Emitidas",
+    failedCount: "Não criadas",
+    items: "Resultado",
+  },
+  errors: {
+    pastDate: "Escolha hoje ou uma data posterior.",
+    endBeforeStart: "O fim é antes da próxima fatura.",
+    customerMissing: "Escolha um cliente dos seus contatos.",
+    customerEmail:
+      "{{name}} não tem e-mail. Adicione ao contato ou escolha apenas emitir a fatura.",
+    ended: "A data final já passou. Mude-a primeiro e depois retome.",
+    noActor: "Quem configurou isso já saiu. Abra e salve de novo.",
+    validation: {
+      title: "Verifique os dados informados",
+      description: "Confira datas, valores e campos obrigatórios.",
+    },
+    network: {
+      title: "Erro de rede",
+      description: "Verifique sua conexão e tente de novo.",
+    },
+    unauthorized: {
+      title: "É preciso entrar",
+      description:
+        "Entre para gerenciar faturas recorrentes e configurações de pagamento.",
+    },
+    forbidden: {
+      title: "Acesso negado",
+      description: "Seu papel nesta empresa não permite essa ação.",
+    },
+    notFound: {
+      title: "Registro não encontrado",
+      description: "A empresa, fatura ou agenda solicitada não existe.",
+    },
+    server: {
+      title: "A operação falhou",
+      description: "Tente de novo.",
+    },
+    unknown: {
+      title: "Erro inesperado",
+      description: "Tente de novo.",
+    },
+    unsavedChanges: {
+      title: "Alterações não salvas",
+      description: "Suas alterações ainda estão neste formulário.",
+    },
+    conflict: {
+      title: "Ação bloqueada",
+      description:
+        "Verifique o estado da fatura ou das configurações da empresa.",
+    },
+  },
+};

@@ -1,0 +1,193 @@
+import type { translations as enTranslations } from "../en";
+
+export const translations: typeof enTranslations = {
+  tags: {
+    payment: "paiement",
+    recurring: "recurrent",
+  },
+  checkout: {
+    title: "Créer un lien de paiement Stripe",
+    description:
+      "Préparez ou actualisez un lien Stripe Checkout pour cette facture émise.",
+    success: "Lien de paiement Stripe prêt",
+    paymentUrl: "Lien de paiement",
+    sessionId: "Session Checkout",
+    amountCents: "Montant ouvert (centimes)",
+    reused: "Lien existant réutilisé",
+    action: "Préparer le lien",
+    openPay: "Payer en ligne",
+  },
+  enums: {
+    status: {
+      active: "Active",
+      paused: "Suspendue",
+      ended: "Terminée",
+    },
+  },
+  recurring: {
+    listTitle: "Factures récurrentes",
+    listDescription:
+      "Des factures qui se créent seules chaque mois, trimestre ou année.",
+    listSuccess: "Factures récurrentes chargées",
+    createTitle: "Nouvelle facture récurrente",
+    createDescription:
+      "Indiquez une fois qui paie quoi et à quel rythme. La facture est créée à chaque date.",
+    createSuccess: "Facture récurrente enregistrée",
+    open: "Ouvrir",
+    getTitle: "Facture récurrente",
+    getDescription:
+      "Ce qui est facturé, la date de la prochaine facture et celles déjà créées.",
+    getSuccess: "Facture récurrente chargée",
+    updateTitle: "Modifier la facture récurrente",
+    updateDescription:
+      "Les changements valent dès la prochaine facture. Celles qui existent déjà ne changent pas.",
+    updateSuccess: "Modifications enregistrées",
+    save: "Enregistrer",
+    saving: "Enregistrement…",
+    edit: "Modifier",
+    moreOptions: "Plus d'options",
+    fewerOptions: "Moins d'options",
+    toggleTitle: "Suspendre ou reprendre la facture récurrente",
+    toggleDescription:
+      "Pendant la pause, aucune facture n'est créée. Les dates passées sont sautées.",
+    toggleSuccess: "Enregistré",
+    pauseAction: "Suspendre",
+    resumeAction: "Reprendre",
+    pauseQuestion: "Suspendre cette facture récurrente ?",
+    pauseConsequence:
+      "Aucune facture n'est créée avant la reprise. Les dates entre-temps sont sautées.",
+    resumeQuestion: "Reprendre cette facture récurrente ?",
+    resumeConsequence: "La prochaine facture sera créée le {{date}}.",
+    nextOn: "Prochaine facture le {{date}}",
+    pausedNow: "Suspendue. Aucune facture n'est créée.",
+    endedNow: "Terminée. La dernière date est passée.",
+    missing: "La facture du {{date}} manque",
+    missingHint: "Créez-la maintenant et vous verrez ce qui bloque.",
+    noInvoices: "Pas encore de facture",
+    noInvoicesHint: "Elles apparaîtront ici dès la première date.",
+    daysToPay: "{{days}} jours",
+    companyOff: "Les factures récurrentes sont désactivées pour cette société",
+    companyOffHint:
+      "Rien n'est créé, même pour les actives. Un administrateur de la société peut les activer dans les paramètres de paiement.",
+    openSettings: "Paramètres de paiement",
+    runTitle: "Créer maintenant les factures dues",
+    runDescription:
+      "Cela se fait tout seul chaque matin. Utilisez-le si vous ne voulez pas attendre.",
+    runSuccess: "Terminé",
+    runDone: "Factures créées : {{count}}",
+    runFailed: "Non créées : {{count}}",
+    runStart: "Vérifier ce qui est dû",
+    runStartHint: "Vérifier ne crée aucune facture et n'envoie rien.",
+    runNothing: "Rien n'est dû aujourd'hui",
+    runDue: "Créer les factures dues",
+    previewRun: "Vérifier à nouveau",
+    applyRun: "Créer ces factures",
+    empty: "Pas encore de facture récurrente",
+    emptyHint:
+      "Pour les loyers, forfaits et abonnements : réglez-la une fois, la facture suit à chaque fois.",
+    frequency: {
+      MONTHLY: "Mensuelle",
+      QUARTERLY: "Trimestrielle",
+      YEARLY: "Annuelle",
+    },
+    delivery: {
+      DRAFT: "Me préparer un brouillon",
+      ISSUE: "Émettre la facture",
+      ISSUE_AND_EMAIL: "L'émettre et l'envoyer au client par e-mail",
+    },
+    status: {
+      preview: "Due",
+      created: "Brouillon créé",
+      issued: "Émise",
+      skipped_ended: "Terminée",
+      failed: "Non créée",
+    },
+    cronName: "Exécuteur de factures récurrentes",
+    cronDescription:
+      "Émet automatiquement les factures récurrentes dues pour les sociétés activées.",
+  },
+  fields: {
+    companyId: "Société",
+    search: "Rechercher un client ou un nom",
+    invoiceId: "Facture",
+    invoices: "Factures à ce jour",
+    scheduleId: "Facture récurrente",
+    title: "Nom",
+    titleHint: "Visible par vous seul. Vide, il reprend la première ligne.",
+    partnerId: "Client",
+    lineItems: "Ce que vous facturez",
+    lineItemsHint:
+      "Prix hors TVA. TVA en fraction : 0.19 vaut 19 %. Sans prix, un produit prend le prix catalogue.",
+    frequency: "À quelle fréquence",
+    nextRunDate: "Prochaine facture",
+    firstRunDate: "Première facture",
+    nextRunDateHint: "Une date à partir d'aujourd'hui, au format AAAA-MM-JJ.",
+    endDate: "Se termine le",
+    endDateHint: "Vide : elle continue jusqu'à ce que vous la suspendiez.",
+    noEnd: "Sans fin",
+    delivery: "Ce qui se passe à la date",
+    dueDays: "Délai de paiement en jours",
+    dueDaysHint: "Vide : le délai convenu avec le client s'applique.",
+    vatTreatment: "Cas de TVA",
+    currency: "Devise",
+    notes: "Note sur la facture",
+    isEnabled: "Active",
+    isEnabledHint: "Désactivé : enregistrée en pause.",
+    total: "Total",
+    status: "Statut",
+    runDate: "Date",
+    dryRun: "Vérifier seulement, ne rien créer",
+    asOfDate: "Dues jusqu'au (AAAA-MM-JJ)",
+    companyEnabled: "Activé pour la société",
+    processedCount: "Vérifiées",
+    issuedCount: "Émises",
+    failedCount: "Non créées",
+    items: "Résultat",
+  },
+  errors: {
+    pastDate: "Choisissez aujourd'hui ou une date ultérieure.",
+    endBeforeStart: "La fin précède la prochaine facture.",
+    customerMissing: "Choisissez un client parmi vos contacts.",
+    customerEmail:
+      "{{name}} n'a pas d'adresse e-mail. Ajoutez-la au contact ou choisissez d'émettre seulement la facture.",
+    ended: "La date de fin est passée. Repoussez-la d'abord, puis reprenez.",
+    noActor:
+      "La personne qui l'a créée est partie. Ouvrez-la et enregistrez-la à nouveau.",
+    validation: {
+      title: "Vérifiez votre saisie",
+      description: "Vérifiez les dates, montants et champs requis.",
+    },
+    network: {
+      title: "Erreur réseau",
+      description: "Vérifiez votre connexion et réessayez.",
+    },
+    unauthorized: {
+      title: "Connexion requise",
+      description: "Connectez-vous pour gérer la facturation récurrente.",
+    },
+    forbidden: {
+      title: "Accès refusé",
+      description: "Votre rôle ne permet pas cette action.",
+    },
+    notFound: {
+      title: "Introuvable",
+      description: "La société, facture ou l’échéancier n’existe pas.",
+    },
+    server: {
+      title: "Échec de l’opération",
+      description: "Réessayez.",
+    },
+    unknown: {
+      title: "Erreur inattendue",
+      description: "Réessayez.",
+    },
+    unsavedChanges: {
+      title: "Modifications non enregistrées",
+      description: "Vos modifications restent dans le formulaire.",
+    },
+    conflict: {
+      title: "Action bloquée",
+      description: "Vérifiez l’état de la facture ou des paramètres.",
+    },
+  },
+};
